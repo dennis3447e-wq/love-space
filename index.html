@@ -8,143 +8,388 @@
 <link rel="manifest" href="manifest.json">
 <title>Love Space</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#09070b;--panel:#151017;--panel2:#21151e;--red:#ef3154;--pink:#ff7894;--text:#fff5f7;--muted:#bbaab2;--line:#38232e;--green:#38d996}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 5%,#351326 0,transparent 34%),radial-gradient(circle at 90% 35%,#21143a 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(120deg,var(--red),#a91c48);color:white;font-weight:700;cursor:pointer}button.secondary{background:#30202a;border:1px solid var(--line)}button.ghost{background:transparent;border:1px solid var(--line);padding:8px 10px}button:disabled{opacity:.5}
-.wrap{max-width:900px;margin:auto;padding:14px 13px 40px}.brand{text-align:center;padding:15px 0}.planet{font-size:36px}.brand h1{font-size:27px;letter-spacing:3px;margin:3px}.brand p,.muted{color:var(--muted)}
-.card{background:linear-gradient(145deg,rgba(35,22,32,.96),rgba(17,13,21,.96));border:1px solid var(--line);border-radius:21px;padding:17px;margin:12px 0;box-shadow:0 12px 35px #0005}.hidden{display:none!important}h2{font-size:19px;margin:0 0 12px}h3{margin:8px 0}
-.field{width:100%;background:#0d0a10;border:1px solid #49303d;color:white;border-radius:13px;padding:13px;margin:7px 0 12px;outline:none}.field:focus{border-color:var(--pink)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.small{font-size:12px}.status{min-height:20px;color:#ff9ab0;font-size:13px}.code{font-size:22px;letter-spacing:4px;color:#ff9ab0;font-weight:800;word-break:break-all}
-.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}.tabs button{white-space:nowrap;flex:1;min-width:max-content}
-.messages{height:min(52vh,480px);min-height:260px;overflow:auto;background:rgba(12,9,15,.78);background-size:cover;background-position:center;background-attachment:local;border:1px solid var(--line);border-radius:16px;padding:12px;scroll-behavior:smooth}
-.bubble{max-width:86%;padding:10px 12px;margin:9px 0;border-radius:16px;background:#2b1d29;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:linear-gradient(130deg,#a51d46,#67213d)}.bubble.deleted{opacity:.7;font-style:italic}.bubble small{display:flex;gap:6px;align-items:center;color:#e7bdca;font-size:11px;margin-bottom:4px}.bubble .body{white-space:pre-wrap}.bubble .tools{display:flex;gap:6px;margin-top:7px;justify-content:flex-end}.bubble .tools button{font-size:11px;padding:5px 8px}.ticks{margin-left:auto;font-size:12px;letter-spacing:-3px;padding-right:3px}.ticks.read{color:var(--green)}
-.composer{display:flex;gap:8px;align-items:flex-end}.composer textarea{flex:1;min-width:0;resize:vertical}.composer button{min-height:48px}
-.mediaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.mediaItem{background:#0d0a10;border:1px solid var(--line);border-radius:13px;padding:8px;min-width:0}.mediaItem img,.mediaItem video{width:100%;max-height:190px;object-fit:cover;border-radius:9px}.mediaItem audio{width:100%}.mediaItem a{color:#ff9ab0;overflow-wrap:anywhere}.mediaItem button{width:100%;margin-top:7px}.pill{font-size:11px;color:var(--muted)}.footer{text-align:center;color:#806d78;font-size:12px;padding:18px}.online{color:var(--green)}.offline{color:#ffb65c}.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress{height:5px;background:#38232e;border-radius:5px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
-@media(min-width:700px){.messages{height:430px}.wrap{padding-top:22px}}
-.full-photo-mode .card{background:linear-gradient(145deg,rgba(22,13,20,.84),rgba(12,9,15,.84));backdrop-filter:blur(8px)}.chat-photo-mode .messages{background-color:rgba(12,9,15,.68)}
-.board-wrap{background:#fff;border-radius:15px;overflow:hidden;border:2px solid #f2d5df}#whiteboard{display:block;width:100%;height:430px;touch-action:none;background:#fff}.board-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.board-tools input,.board-tools select{background:#100c12;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
-.reel-card{background:#0d0a10;border:1px solid var(--line);border-radius:15px;padding:10px;margin:12px 0;overflow:hidden}.reel-card iframe{width:100%;height:470px;border:0;border-radius:10px;background:#000}.reel-card a{color:#ff9ab0;overflow-wrap:anywhere}
+:root{
+ --bg:#09070b;--panel:#151017;--panel2:#21151e;
+ --red:#ef3154;--pink:#ff7894;--text:#fff5f7;
+ --muted:#bbaab2;--line:#38232e;--green:#38d996;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at 15% 5%,#351326 0,transparent 34%),
+ radial-gradient(circle at 90% 35%,#21143a 0,transparent 32%),var(--bg);
+ color:var(--text);
+ font:15px system-ui,-apple-system,Segoe UI,sans-serif;
+ min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{
+ border:0;border-radius:13px;padding:12px 15px;
+ background:linear-gradient(120deg,var(--red),#a91c48);
+ color:white;font-weight:700;cursor:pointer;
+}
+button.secondary{background:#30202a;border:1px solid var(--line)}
+button.ghost{background:transparent;border:1px solid var(--line);padding:8px 10px}
+button:disabled{opacity:.5}
+.wrap{max-width:900px;margin:auto;padding:14px 13px 40px}
+.brand{text-align:center;padding:15px 0}
+.planet{font-size:36px}
+.brand h1{font-size:27px;letter-spacing:3px;margin:3px}
+.brand p,.muted{color:var(--muted)}
+.card{
+ background:linear-gradient(145deg,rgba(35,22,32,.96),rgba(17,13,21,.96));
+ border:1px solid var(--line);border-radius:21px;padding:17px;
+ margin:12px 0;box-shadow:0 12px 35px #0005;
+}
+.hidden{display:none!important}
+h2{font-size:19px;margin:0 0 12px}
+h3{margin:8px 0}
+.field{
+ width:100%;background:#0d0a10;border:1px solid #49303d;
+ color:white;border-radius:13px;padding:13px;margin:7px 0 12px;outline:none;
+}
+.field:focus{border-color:var(--pink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.small{font-size:12px}
+.status{min-height:20px;color:#ff9ab0;font-size:13px}
+.code{font-size:22px;letter-spacing:4px;color:#ff9ab0;font-weight:800;word-break:break-all}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}
+.tabs button{white-space:nowrap;flex:1;min-width:max-content}
+.messages{
+ height:min(52vh,480px);min-height:260px;overflow:auto;
+ background:rgba(12,9,15,.78);background-size:cover;
+ background-position:center;background-attachment:local;
+ border:1px solid var(--line);border-radius:16px;padding:12px;
+ scroll-behavior:smooth;overscroll-behavior:contain;
+}
+.bubble{max-width:86%;padding:10px 12px;margin:9px 0;border-radius:16px;background:#2b1d29;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:linear-gradient(130deg,#a51d46,#67213d)}
+.bubble.deleted{opacity:.7;font-style:italic}
+.bubble small{display:flex;gap:6px;align-items:center;color:#e7bdca;font-size:11px;margin-bottom:4px}
+.bubble .body{white-space:pre-wrap}
+.bubble .tools{display:flex;gap:6px;margin-top:7px;justify-content:flex-end}
+.bubble .tools button{font-size:11px;padding:5px 8px}
+.ticks{margin-left:auto;font-size:12px;letter-spacing:-3px;padding-right:3px}
+.ticks.read{color:var(--green)}
+.composer{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;min-width:0;resize:vertical}
+.composer button{min-height:48px}
+.mediaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.mediaItem{background:#0d0a10;border:1px solid var(--line);border-radius:13px;padding:8px;min-width:0}
+.mediaItem img,.mediaItem video{width:100%;max-height:190px;object-fit:cover;border-radius:9px}
+.mediaItem audio{width:100%}
+.mediaItem a{color:#ff9ab0;overflow-wrap:anywhere}
+.mediaItem button{width:100%;margin-top:7px}
+.pill{font-size:11px;color:var(--muted)}
+.footer{text-align:center;color:#806d78;font-size:12px;padding:18px}
+.online{color:var(--green)}
+.offline{color:#ffb65c}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.progress{height:5px;background:#38232e;border-radius:5px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
+@media(min-width:700px){
+ .messages{height:430px}
+ .wrap{padding-top:22px}
+}
+.full-photo-mode .card{background:linear-gradient(145deg,rgba(22,13,20,.84),rgba(12,9,15,.84));backdrop-filter:blur(8px)}
+.chat-photo-mode .messages{background-color:rgba(12,9,15,.68)}
+
+/* FULL-SCREEN WHITEBOARD */
+#boardPanel.board-fullscreen{
+ position:fixed!important;
+ inset:0!important;
+ z-index:1000!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:12px!important;
+ border:0!important;
+ border-radius:0!important;
+ overflow-y:auto!important;
+ background:
+ radial-gradient(circle at 15% 5%,#351326 0,transparent 34%),
+ radial-gradient(circle at 90% 35%,#21143a 0,transparent 32%),#09070b!important;
+}
+.board-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;margin-bottom:8px;
+}
+.board-heading h2{margin:0}
+.board-tools{
+ display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0;
+}
+.board-tools label{
+ display:flex;align-items:center;gap:5px;
+ background:#21151e;border:1px solid var(--line);
+ border-radius:10px;padding:6px 8px;
+}
+.board-tools input,.board-tools select{
+ background:#100c12;color:#fff;border:1px solid var(--line);
+ border-radius:9px;padding:6px;min-width:0;max-width:130px;
+}
+.board-tools button{padding:9px 11px;font-size:12px}
+.board-palette{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.palette-color{
+ width:27px;height:27px;border-radius:50%;padding:0;
+ border:2px solid #ffffff66;min-width:27px;
+}
+.board-wrap{
+ position:relative;width:100%;height:calc(100dvh - 260px);
+ min-height:340px;max-height:900px;
+ border-radius:17px;overflow:hidden;
+ border:2px solid #f2d5df;
+ background:#fff;
+ box-shadow:0 8px 35px #0008;
+}
+#whiteboard{
+ display:block;width:100%;height:100%;
+ touch-action:none;background:#fff;
+}
+.board-hint{font-size:11px;color:var(--muted);margin:8px 0}
+.board-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.board-bottom button{flex:1;min-width:110px}
+@media(max-width:600px){
+ #boardPanel.board-fullscreen{padding:9px!important}
+ .board-wrap{height:calc(100dvh - 285px);min-height:300px}
+ .board-tools{gap:5px}
+ .board-tools button{padding:8px 9px}
+}
+.reel-card{
+ background:#0d0a10;border:1px solid var(--line);
+ border-radius:15px;padding:10px;margin:12px 0;overflow:hidden;
+}
+.reel-card iframe{
+ width:100%;height:470px;border:0;border-radius:10px;background:#000;
+}
+.reel-card a{color:#ff9ab0;overflow-wrap:anywhere}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-<header class="brand"><div class="planet">🪐</div><h1>LOVE SPACE</h1><p>One little universe. Just the two of you.</p><button id="installAppBtn" class="secondary" type="button">Install Love Space</button><p id="installHelp" class="muted small">Install this app on your phone for a full-screen experience.</p></header>
+<header class="brand">
+ <div class="planet">🪐</div>
+ <h1>LOVE SPACE</h1>
+ <p>One little universe. Just the two of you.</p>
+ <button id="installAppBtn" class="secondary" type="button">Install Love Space</button>
+ <p id="installHelp" class="muted small">Install this app on your phone for a full-screen experience.</p>
+</header>
 
 <section id="authView" class="card hidden">
-<h2>Enter your universe</h2>
-<input id="email" class="field" type="email" autocomplete="email" placeholder="Email address">
-<input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password (at least 8 characters)">
-<div class="row"><button id="loginBtn">Log in</button><button id="signupBtn" class="secondary">Create account</button></div>
-<p id="authMsg" class="status"></p>
-<p class="muted small">Create an account on your phone, then Eddi creates her own account on hers.</p>
+ <h2>Enter your universe</h2>
+ <input id="email" class="field" type="email" autocomplete="email" placeholder="Email address">
+ <input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password (at least 8 characters)">
+ <div class="row">
+  <button id="loginBtn">Log in</button>
+  <button id="signupBtn" class="secondary">Create account</button>
+ </div>
+ <p id="authMsg" class="status"></p>
+ <p class="muted small">Create an account on your phone, then your partner creates their own account on theirs.</p>
 </section>
 
 <section id="setupView" class="card hidden">
-<h2>Make it ours 🪐</h2>
-<input id="nickname" class="field" maxlength="25" placeholder="Your name or nickname">
-<button id="createBtn" style="width:100%">Create our space</button>
-<p class="muted" style="text-align:center">— OR JOIN YOUR PARTNER'S SPACE —</p>
-<input id="inviteInput" class="field" maxlength="20" placeholder="Invitation code">
-<button id="joinBtn" class="secondary" style="width:100%">Join with code</button>
-<p id="setupMsg" class="status"></p>
-<button id="logoutSetup" class="secondary">Log out</button>
+ <h2>Make it ours 🪐</h2>
+ <input id="nickname" class="field" maxlength="25" placeholder="Your name or nickname">
+ <button id="createBtn" style="width:100%">Create our space</button>
+ <p class="muted" style="text-align:center">— OR JOIN YOUR PARTNER'S SPACE —</p>
+ <input id="inviteInput" class="field" maxlength="20" placeholder="Invitation code">
+ <button id="joinBtn" class="secondary" style="width:100%">Join with code</button>
+ <p id="setupMsg" class="status"></p>
+ <button id="logoutSetup" class="secondary">Log out</button>
 </section>
 
 <main id="appView" class="hidden">
 <section class="card">
-<div class="topline"><div><div class="muted small">YOUR PRIVATE UNIVERSE</div><h2 id="spaceTitle">Our Universe</h2></div><div><span id="netState" class="pill">Checking connection…</span> <button id="logoutBtn" class="secondary">Log out</button></div></div>
-<div class="muted small">Your private invitation code</div>
-<div class="row" style="align-items:center"><div id="inviteCode" class="code">------</div><button id="copyCode" class="secondary">Copy code</button></div>
-<p class="muted small">Share this code privately. Your space is limited to two accounts.</p>
+ <div class="topline">
+  <div>
+   <div class="muted small">YOUR PRIVATE UNIVERSE</div>
+   <h2 id="spaceTitle">Our Universe</h2>
+  </div>
+  <div>
+   <span id="netState" class="pill">Checking connection…</span>
+   <button id="logoutBtn" class="secondary">Log out</button>
+  </div>
+ </div>
+ <div class="muted small">Your private invitation code</div>
+ <div class="row" style="align-items:center">
+  <div id="inviteCode" class="code">------</div>
+  <button id="copyCode" class="secondary">Copy code</button>
+ </div>
+ <p class="muted small">Share this code privately. Your space is limited to two accounts.</p>
 </section>
 
 <nav class="tabs">
-<button data-tab="homePanel">Home ✨</button>
-<button data-tab="chatPanel" class="secondary">Chat 💬</button>
-<button data-tab="mediaPanel" class="secondary">Memories 📸</button>
-<button data-tab="musicPanel" class="secondary">Music 🎵</button>
-<button data-tab="boardPanel" class="secondary">Whiteboard ✍️</button>
-<button data-tab="reelsPanel" class="secondary">Reels 🎬</button>
-<button data-tab="settingsPanel" class="secondary">Space ⚙️</button>
+ <button data-tab="homePanel">Home ✨</button>
+ <button data-tab="chatPanel" class="secondary">Chat 💬</button>
+ <button data-tab="mediaPanel" class="secondary">Memories 📸</button>
+ <button data-tab="musicPanel" class="secondary">Music 🎵</button>
+ <button data-tab="boardPanel" class="secondary">Whiteboard ✍️</button>
+ <button data-tab="reelsPanel" class="secondary">Reels 🎬</button>
+ <button data-tab="settingsPanel" class="secondary">Space ⚙️</button>
 </nav>
 
 <section id="homePanel" class="card">
-<h2>Welcome back to your universe 💗</h2>
-<p class="muted">A little space that belongs to both of you.</p>
-<div class="row"><button data-go="chatPanel">Open our chat</button><button class="secondary" data-go="mediaPanel">View memories</button></div>
-<p class="muted small">Messages sync when you're online. Messages you send offline are queued on this phone and sent when connection returns.</p>
+ <h2>Welcome back to your universe 💗</h2>
+ <p class="muted">A little space that belongs to both of you.</p>
+ <div class="row">
+  <button data-go="chatPanel">Open our chat</button>
+  <button class="secondary" data-go="mediaPanel">View memories</button>
+ </div>
+ <p class="muted small">Messages sync when you're online. Messages you send offline are queued on this phone and sent when connection returns.</p>
 </section>
 
 <section id="chatPanel" class="card hidden">
-<div class="sectionTitle"><h2>Just us 💗</h2><span class="pill" id="chatStatus">Private chat</span></div>
-<div id="messages" class="messages" aria-live="polite"></div>
-<textarea id="messageInput" class="field" rows="2" placeholder="Send a message…"></textarea>
-<div class="row"><button id="sendBtn">Send message</button><button id="refreshBtn" class="secondary">Refresh</button></div>
-<p id="chatMsg" class="status"></p>
-<p class="muted small">✓ Sent · <span style="color:var(--green)">✓✓</span> Read by your partner</p>
+ <div class="sectionTitle">
+  <h2>Just us 💗</h2>
+  <span class="pill" id="chatStatus">Private chat</span>
+ </div>
+ <div id="messages" class="messages" aria-live="polite"></div>
+ <textarea id="messageInput" class="field" rows="2" placeholder="Send a message…"></textarea>
+ <div class="row">
+  <button id="sendBtn">Send message</button>
+  <button id="refreshBtn" class="secondary">Refresh</button>
+ </div>
+ <p id="chatMsg" class="status"></p>
+ <p class="muted small">✓ Sent · <span style="color:var(--green)">✓✓</span> Read by your partner</p>
 </section>
 
 <section id="mediaPanel" class="card hidden">
-<h2>Our memories 📸</h2><p class="muted small">Share photos and videos with each other.</p>
-<input id="photoVideoFile" class="field" type="file" accept="image/*,video/*">
-<button id="uploadMemory" style="width:100%">Upload memory</button>
-<div class="progress"><span id="memoryProgress"></span></div>
-<p id="mediaMsg" class="status"></p><div id="memories" class="mediaGrid"></div>
+ <h2>Our memories 📸</h2>
+ <p class="muted small">Share photos and videos with each other.</p>
+ <input id="photoVideoFile" class="field" type="file" accept="image/*,video/*">
+ <button id="uploadMemory" style="width:100%">Upload memory</button>
+ <div class="progress"><span id="memoryProgress"></span></div>
+ <p id="mediaMsg" class="status"></p>
+ <div id="memories" class="mediaGrid"></div>
 </section>
 
 <section id="musicPanel" class="card hidden">
-<h2>Our soundtrack 🎧</h2><p class="muted small">Songs in your shared library. Playback is controlled separately on each phone.</p>
-<input id="musicFile" class="field" type="file" accept="audio/*">
-<button id="uploadMusic" style="width:100%">Add song to our library</button>
-<div class="progress"><span id="musicProgress"></span></div>
-<p id="musicMsg" class="status"></p><div id="songs" class="mediaGrid"></div>
+ <h2>Our soundtrack 🎧</h2>
+ <p class="muted small">Songs in your shared library. Playback is controlled separately on each phone.</p>
+ <input id="musicFile" class="field" type="file" accept="audio/*">
+ <button id="uploadMusic" style="width:100%">Add song to our library</button>
+ <div class="progress"><span id="musicProgress"></span></div>
+ <p id="musicMsg" class="status"></p>
+ <div id="songs" class="mediaGrid"></div>
 </section>
 
 <section id="boardPanel" class="card hidden">
-<h2>Our whiteboard 🤍</h2><p class="muted small">Draw or write together. Changes appear on both phones.</p>
-<div class="board-tools">
-<label class="small">Colour <input id="boardColor" type="color" value="#e52d58"></label>
-<label class="small">Brush <input id="boardSize" type="range" min="2" max="22" value="5"></label>
-<button id="boardTextMode" class="secondary" type="button">Text mode</button>
-<button id="boardDrawMode" class="secondary" type="button">Draw mode</button>
-<button id="boardClear" class="secondary" type="button">Clear board</button>
-</div>
-<input id="boardText" class="field" maxlength="180" placeholder="Write a note for each other…">
-<div class="board-wrap"><canvas id="whiteboard" width="900" height="540"></canvas></div>
-<p id="boardMsg" class="status"></p>
+ <div class="board-heading">
+  <div>
+   <h2>Our little world 🤍</h2>
+   <div class="muted small">A shared canvas, just for the two of you</div>
+  </div>
+  <button id="boardExit" class="secondary" type="button">Close ✕</button>
+ </div>
+
+ <div class="board-tools">
+  <label class="small">Theme
+   <select id="boardTheme">
+    <option value="pink">Soft pink</option>
+    <option value="lavender">Lavender dream</option>
+    <option value="blue">Baby blue</option>
+    <option value="cream">Warm cream</option>
+    <option value="galaxy">Midnight galaxy</option>
+    <option value="rose">Rose garden</option>
+    <option value="white">Clean white</option>
+   </select>
+  </label>
+  <label class="small">Brush
+   <input id="boardSize" type="range" min="2" max="35" value="5">
+  </label>
+  <label class="small">Colour
+   <input id="boardColor" type="color" value="#e52d58">
+  </label>
+ </div>
+
+ <div class="board-palette">
+  <button class="palette-color" data-color="#e52d58" style="background:#e52d58" aria-label="Pink"></button>
+  <button class="palette-color" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Purple"></button>
+  <button class="palette-color" data-color="#3b82f6" style="background:#3b82f6" aria-label="Blue"></button>
+  <button class="palette-color" data-color="#16a085" style="background:#16a085" aria-label="Green"></button>
+  <button class="palette-color" data-color="#f59e0b" style="background:#f59e0b" aria-label="Gold"></button>
+  <button class="palette-color" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+  <button class="palette-color" data-color="#24202a" style="background:#24202a" aria-label="Dark"></button>
+ </div>
+
+ <div class="board-tools">
+  <button id="boardDrawMode">✍️ Draw</button>
+  <button id="boardTextMode" class="secondary">💌 Write note</button>
+  <button id="boardHeart" class="secondary">❤️ Heart</button>
+  <button id="boardStar" class="secondary">⭐ Star</button>
+  <button id="boardEraser" class="secondary">🧽 Eraser</button>
+  <button id="boardClear" class="secondary">Clear canvas</button>
+ </div>
+
+ <input id="boardText" class="field" maxlength="180" placeholder="Write a sweet note for each other…">
+
+ <div class="board-wrap">
+  <canvas id="whiteboard" width="1200" height="1600"></canvas>
+ </div>
+
+ <div class="board-bottom">
+  <button id="boardSave">Save artwork ⬇️</button>
+  <button id="boardExitBottom" class="secondary">Back to Love Space</button>
+ </div>
+ <p class="board-hint">Both of you can draw here at the same time. Changes appear live on each phone. Save artwork to download it and set it as your phone wallpaper.</p>
+ <p id="boardMsg" class="status"></p>
 </section>
 
 <section id="reelsPanel" class="card hidden">
-<h2>Our Reels 🎬</h2><p class="muted small">Save Instagram Reels here and share them into your chat.</p>
-<input id="reelUrl" class="field" type="url" placeholder="Paste an Instagram Reel link">
-<input id="reelCaption" class="field" maxlength="180" placeholder="Add a little caption (optional)">
-<button id="addReel" style="width:100%">Add Reel</button>
-<p id="reelMsg" class="status"></p><div id="reelsList"></div>
+ <h2>Our Reels 🎬</h2>
+ <p class="muted small">Save Instagram Reels here and share them into your chat.</p>
+ <input id="reelUrl" class="field" type="url" placeholder="Paste an Instagram Reel link">
+ <input id="reelCaption" class="field" maxlength="180" placeholder="Add a little caption (optional)">
+ <button id="addReel" style="width:100%">Add Reel</button>
+ <p id="reelMsg" class="status"></p>
+ <div id="reelsList"></div>
 </section>
 
 <section id="settingsPanel" class="card hidden">
-<h2>Make it feel like us ✨</h2>
-<h3>Notifications ❤️</h3>
-<p class="muted small">Get a phone alert when your partner sends you a message.</p>
-<button id="enablePushBtn" style="width:100%">Enable notifications</button>
-<p id="pushMsg" class="status"></p>
-<label class="muted" for="wallpaper">Shared atmosphere</label>
-<select id="wallpaper" class="field">
-<option value="galaxy">Deep galaxy</option><option value="rose">Rose nebula</option><option value="midnight">Midnight</option><option value="red">Crimson orbit</option>
-</select>
-<label class="muted" for="wallpaperMode">Photo wallpaper placement</label>
-<select id="wallpaperMode" class="field"><option value="chat">Chat background only</option><option value="app">Whole app background</option></select>
-<label class="muted" for="wallpaperPhoto">Choose a photo from your phone</label>
-<input id="wallpaperPhoto" class="field" type="file" accept="image/*">
-<label class="muted" for="sharedWallpaper">Or choose a photo already in Memories</label>
-<select id="sharedWallpaper" class="field"><option value="">Choose a shared photo…</option></select>
-<div class="row"><button id="savePhotoWallpaper" class="secondary">Use selected photo</button><button id="clearPhotoWallpaper" class="secondary">Remove photo</button></div>
-<button id="saveWallpaper" style="width:100%;margin-top:9px">Save preset atmosphere</button>
-<p id="settingsMsg" class="status"></p>
-<p class="muted small">Photo wallpapers sync to both phones. Each phone keeps an offline copy after it has loaded the photo once.</p>
+ <h2>Make it feel like us ✨</h2>
+ <h3>Notifications ❤️</h3>
+ <p class="muted small">Get a phone alert when your partner sends you a message.</p>
+ <button id="enablePushBtn" style="width:100%">Enable notifications</button>
+ <p id="pushMsg" class="status"></p>
+
+ <label class="muted" for="wallpaper">Shared atmosphere</label>
+ <select id="wallpaper" class="field">
+  <option value="galaxy">Deep galaxy</option>
+  <option value="rose">Rose nebula</option>
+  <option value="midnight">Midnight</option>
+  <option value="red">Crimson orbit</option>
+ </select>
+
+ <label class="muted" for="wallpaperMode">Photo wallpaper placement</label>
+ <select id="wallpaperMode" class="field">
+  <option value="chat">Chat background only</option>
+  <option value="app">Whole app background</option>
+ </select>
+
+ <label class="muted" for="wallpaperPhoto">Choose a photo from your phone</label>
+ <input id="wallpaperPhoto" class="field" type="file" accept="image/*">
+
+ <label class="muted" for="sharedWallpaper">Or choose a photo already in Memories</label>
+ <select id="sharedWallpaper" class="field">
+  <option value="">Choose a shared photo…</option>
+ </select>
+
+ <div class="row">
+  <button id="savePhotoWallpaper" class="secondary">Use selected photo</button>
+  <button id="clearPhotoWallpaper" class="secondary">Remove photo</button>
+ </div>
+ <button id="saveWallpaper" style="width:100%;margin-top:9px">Save preset atmosphere</button>
+ <p id="settingsMsg" class="status"></p>
+ <p class="muted small">Photo wallpapers sync to both phones. Each phone keeps an offline copy after it has loaded the photo once.</p>
 </section>
 </main>
+
 <div class="footer">LOVE SPACE · MADE FOR TWO</div>
 </div>
 
@@ -170,6 +415,7 @@ let boardMode="draw",boardActive=null,boardStrokes=[];
 let installPromptEvent=null;
 let updateRegistration=null;
 let updateReloading=false;
+let boardTheme="pink";
 
 function setView(v){
  show("authView",v==="auth");
@@ -196,7 +442,6 @@ async function checkForAppUpdate(){
     updateViaCache:"none"
    });
   }
-
   await updateRegistration.update();
  }catch(e){
   console.warn("Love Space update check failed:",e);
@@ -212,57 +457,63 @@ function setupAutoUpdates(){
   window.location.reload();
  });
 
- window.addEventListener("pageshow",()=>{
-  checkForAppUpdate();
- });
+ window.addEventListener("pageshow",checkForAppUpdate);
 
  document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible"){
-   checkForAppUpdate();
-  }
+  if(document.visibilityState==="visible")checkForAppUpdate();
  });
 
  checkForAppUpdate();
 
  setInterval(()=>{
-  if(document.visibilityState==="visible"){
-   checkForAppUpdate();
-  }
+  if(document.visibilityState==="visible")checkForAppUpdate();
  },30*60*1000);
 }
 
+/* AUTHENTICATION */
 async function authAction(kind){
  let email=$("email").value.trim(),password=$("password").value;
  if(!email||password.length<8){
   say("authMsg","Enter your email and a password with at least 8 characters.");
   return;
  }
+
  say("authMsg",kind==="signup"?"Creating account…":"Logging in…");
+
  try{
   let r=kind==="signup"
    ?await sb.auth.signUp({email,password})
    :await sb.auth.signInWithPassword({email,password});
+
   if(r.error)throw r.error;
+
   if(kind==="signup"&&!r.data.session){
-   say("authMsg","Account created. Check your email to confirm it, then log in.");
+   say("authMsg","Account created, but no active session was returned. Please log in.");
    return;
   }
+
   currentUser=r.data.user;
   await continueAfterLogin();
- }catch(e){say("authMsg",friendlyError(e))}
+
+ }catch(e){
+  say("authMsg",friendlyError(e));
+ }
 }
 
 async function continueAfterLogin(){
  let {data,error}=await sb.from("love_couple_members")
   .select("couple_id").eq("user_id",currentUser.id).maybeSingle();
+
  if(error){
   setView("setup");
   say("setupMsg",friendlyError(error));
   return;
  }
+
  if(data?.couple_id){
   coupleId=data.couple_id;
-  try{await loadSpace()}catch(e){setView("setup");say("setupMsg",friendlyError(e))}
+  try{await loadSpace()}
+  catch(e){setView("setup");say("setupMsg",friendlyError(e))}
  }else{
   $("nickname").value=currentNickname;
   setView("setup");
@@ -272,48 +523,73 @@ async function continueAfterLogin(){
 async function createSpace(){
  let name=$("nickname").value.trim();
  if(!name)return say("setupMsg","Choose your name or nickname first.");
+
  currentNickname=name.slice(0,25);
  localStorage.setItem(nicknameKey,currentNickname);
  say("setupMsg","Creating your universe…");
  $("createBtn").disabled=true;
+
  try{
   let r=await sb.rpc("create_love_couple");
   if(r.error)throw r.error;
+
   let d=Array.isArray(r.data)?r.data[0]:r.data;
   if(!d?.couple_id||!d?.invite_code)throw Error("The database did not return the new space details.");
+
   coupleId=d.couple_id;
   inviteCode=d.invite_code;
   await loadSpace();
- }catch(e){say("setupMsg",friendlyError(e))}
- finally{$("createBtn").disabled=false}
+
+ }catch(e){
+  say("setupMsg",friendlyError(e));
+ }finally{
+  $("createBtn").disabled=false;
+ }
 }
 
 async function joinSpace(){
  let name=$("nickname").value.trim(),code=$("inviteInput").value.trim();
  if(!name||!code)return say("setupMsg","Enter your nickname and invitation code.");
+
  currentNickname=name.slice(0,25);
  localStorage.setItem(nicknameKey,currentNickname);
  say("setupMsg","Joining your universe…");
  $("joinBtn").disabled=true;
+
  try{
   let r=await sb.rpc("join_love_couple",{p_invite_code:code});
   if(r.error)throw r.error;
   if(!r.data)throw Error("The database did not return a space ID.");
+
   coupleId=typeof r.data==="string"?r.data:(r.data.couple_id||r.data.id);
   if(!coupleId)throw Error("The database did not return a valid space ID.");
+
   await loadSpace();
- }catch(e){say("setupMsg",friendlyError(e))}
- finally{$("joinBtn").disabled=false}
+
+ }catch(e){
+  say("setupMsg",friendlyError(e));
+ }finally{
+  $("joinBtn").disabled=false;
+ }
 }
 
+/* LOAD THE COUPLE SPACE */
 async function loadSpace(){
  if(!coupleId)throw Error("Missing Love Space ID.");
- let m=await sb.from("love_couple_members").select("user_id").eq("couple_id",coupleId);
+
+ let m=await sb.from("love_couple_members")
+  .select("user_id").eq("couple_id",coupleId);
+
  if(m.error)throw m.error;
- if(!m.data?.some(x=>x.user_id===currentUser.id))throw Error("This account is not a member of this Love Space.");
+ if(!m.data?.some(x=>x.user_id===currentUser.id)){
+  throw Error("This account is not a member of this Love Space.");
+ }
+
  partnerUserId=m.data.find(x=>x.user_id!==currentUser.id)?.user_id||null;
 
- let r=await sb.from("love_couples").select("name,invite_code").eq("id",coupleId).single();
+ let r=await sb.from("love_couples")
+  .select("name,invite_code").eq("id",coupleId).single();
+
  if(r.error)throw r.error;
 
  inviteCode=r.data.invite_code;
@@ -338,37 +614,60 @@ async function loadSpace(){
  await flushQueue();
  updateNetwork();
 
- if(new URLSearchParams(location.search).get("open")==="chat")switchTab("chatPanel");
+ if(new URLSearchParams(location.search).get("open")==="chat"){
+  switchTab("chatPanel");
+ }
 }
 
+/* CHAT */
 function parseContent(raw){
  try{return JSON.parse(raw)}
  catch(_){return{nickname:"Partner",text:raw}}
 }
 
+function scrollChatToLatest(){
+ let box=$("messages");
+ if(!box)return;
+
+ requestAnimationFrame(()=>{
+  requestAnimationFrame(()=>{
+   box.scrollTop=box.scrollHeight;
+  });
+ });
+}
+
 async function loadMessages(){
  let r=await sb.from("love_messages")
   .select("id,user_id,content,created_at,edited_at,deleted_at,deleted_by")
-  .eq("couple_id",coupleId).order("created_at",{ascending:false}).limit(150);
+  .eq("couple_id",coupleId)
+  .order("created_at",{ascending:false}).limit(150);
 
- if(r.error){say("chatMsg",friendlyError(r.error));return}
+ if(r.error){
+  say("chatMsg",friendlyError(r.error));
+  return;
+ }
 
  messagesById.clear();
  (r.data||[]).reverse().forEach(x=>messagesById.set(x.id,x));
+
  await renderMessages();
  await markPartnerMessagesRead([...messagesById.values()]);
 }
 
 async function renderMessages(){
  let box=$("messages");
- let rows=[...messagesById.values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+ let rows=[...messagesById.values()]
+  .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+
  let near=box.scrollHeight-box.scrollTop-box.clientHeight<100;
  let own=rows.filter(x=>x.user_id===currentUser.id&&!x.deleted_at).map(x=>x.id);
  let read=new Set();
 
  if(partnerUserId&&own.length){
-  let rr=await sb.from("love_message_receipts").select("message_id")
-   .eq("couple_id",coupleId).eq("reader_id",partnerUserId).in("message_id",own);
+  let rr=await sb.from("love_message_receipts")
+   .select("message_id").eq("couple_id",coupleId)
+   .eq("reader_id",partnerUserId).in("message_id",own);
+
   if(!rr.error)(rr.data||[]).forEach(x=>read.add(x.message_id));
  }
 
@@ -376,8 +675,14 @@ async function renderMessages(){
 
  for(let row of rows){
   keep.add(row.id);
-  let p=parseContent(row.content),mine=row.user_id===currentUser.id,isRead=read.has(row.id);
-  let sig=JSON.stringify([row.content,row.edited_at,row.deleted_at,row.created_at,isRead]);
+
+  let p=parseContent(row.content);
+  let mine=row.user_id===currentUser.id;
+  let isRead=read.has(row.id);
+  let sig=JSON.stringify([
+   row.content,row.edited_at,row.deleted_at,row.created_at,isRead
+  ]);
+
   let div=renderedMessages.get(row.id);
 
   if(!div){
@@ -387,6 +692,7 @@ async function renderMessages(){
   }
 
   if(div.dataset.sig===sig)continue;
+
   div.dataset.sig=sig;
   div.className="bubble"+(mine?" mine":"")+(row.deleted_at?" deleted":"");
 
@@ -415,7 +721,9 @@ async function renderMessages(){
   let time=document.createElement("div");
   time.className="pill";
   time.style.marginTop="5px";
-  time.textContent=row.created_at?new Date(row.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+  time.textContent=row.created_at
+   ?new Date(row.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})
+   :"";
 
   div.replaceChildren(head,body,time);
 
@@ -450,34 +758,42 @@ async function renderMessages(){
 }
 
 async function editMessage(row){
- let p=parseContent(row.content),next=prompt("Edit your message",p.text||"");
+ let p=parseContent(row.content);
+ let next=prompt("Edit your message",p.text||"");
  if(next===null)return;
+
  next=next.trim();
  if(!next)return alert("A message cannot be empty.");
 
  let content=JSON.stringify({...p,text:next});
+
  let r=await sb.from("love_messages").update({
   content,edited_at:new Date().toISOString()
  }).eq("id",row.id).eq("user_id",currentUser.id);
 
  if(r.error)return say("chatMsg",friendlyError(r.error));
+
  row.content=content;
  row.edited_at=new Date().toISOString();
  messagesById.set(row.id,row);
+
  await renderMessages();
  say("chatMsg","Message updated.");
 }
 
 async function deleteMessage(row){
  if(!confirm("Delete this message for both of you?"))return;
+
  let r=await sb.from("love_messages").update({
   deleted_at:new Date().toISOString(),deleted_by:currentUser.id
  }).eq("id",row.id).eq("user_id",currentUser.id);
 
  if(r.error)return say("chatMsg",friendlyError(r.error));
+
  row.deleted_at=new Date().toISOString();
  row.deleted_by=currentUser.id;
  messagesById.set(row.id,row);
+
  await renderMessages();
  say("chatMsg","Message deleted for both of you.");
 }
@@ -487,15 +803,21 @@ function subscribeToMessages(){
 
  messageSubscription=sb.channel("love-messages-"+coupleId)
   .on("postgres_changes",{
-   event:"*",schema:"public",table:"love_messages",filter:"couple_id=eq."+coupleId
+   event:"*",schema:"public",table:"love_messages",
+   filter:"couple_id=eq."+coupleId
   },async p=>{
    if(p.eventType==="DELETE")messagesById.delete(p.old.id);
    else messagesById.set(p.new.id,p.new);
+
    await renderMessages();
-   if(p.new?.user_id!==currentUser.id)markPartnerMessagesRead([p.new]);
+
+   if(p.new?.user_id!==currentUser.id){
+    markPartnerMessagesRead([p.new]);
+   }
   })
   .on("postgres_changes",{
-   event:"*",schema:"public",table:"love_message_receipts",filter:"couple_id=eq."+coupleId
+   event:"*",schema:"public",table:"love_message_receipts",
+   filter:"couple_id=eq."+coupleId
   },()=>renderMessages())
   .subscribe();
 }
@@ -527,7 +849,9 @@ async function sendMessage(){
  let text=$("messageInput").value.trim();
  if(!text)return;
 
- let content=JSON.stringify({nickname:currentNickname||"Partner",text});
+ let content=JSON.stringify({
+  nickname:currentNickname||"Partner",text
+ });
 
  if(!navigator.onLine){
   let q=pending();
@@ -549,7 +873,8 @@ async function sendMessage(){
 
   messagesById.set(r.data.id,r.data);
   await renderMessages();
-  $("messages").scrollTop=$("messages").scrollHeight;
+  scrollChatToLatest();
+
   $("messageInput").value="";
   say("chatMsg","");
   notifyPartner(text);
@@ -561,12 +886,17 @@ async function sendMessage(){
    savePending(q);
    $("messageInput").value="";
    say("chatMsg","Connection lost. Message saved to send later.");
-  }else say("chatMsg",friendlyError(e));
- }finally{$("sendBtn").disabled=false}
+  }else{
+   say("chatMsg",friendlyError(e));
+  }
+ }finally{
+  $("sendBtn").disabled=false;
+ }
 }
 
 async function flushQueue(){
  if(!navigator.onLine||!coupleId)return;
+
  let q=pending();
  if(!q.length)return;
 
@@ -574,6 +904,7 @@ async function flushQueue(){
 
  for(let i=0;i<q.length;i++){
   let item=q[i];
+
   let r=await sb.from("love_messages").insert({
    couple_id:coupleId,user_id:currentUser.id,content:item.content
   }).select().single();
@@ -594,6 +925,7 @@ async function flushQueue(){
  }
 }
 
+/* MEDIA */
 function fileKind(f){
  if(f.type.startsWith("image/"))return"photo";
  if(f.type.startsWith("video/"))return"video";
@@ -684,6 +1016,7 @@ async function loadMedia(){
     img.alt=item.name||"Shared photo";
     card.append(img,downloadButton(url,item.name));
     $("memories").append(card);
+
    }else if(item.type==="video"){
     let v=document.createElement("video");
     v.src=url;
@@ -691,6 +1024,7 @@ async function loadMedia(){
     v.preload="metadata";
     card.append(v,downloadButton(url,item.name));
     $("memories").append(card);
+
    }else if(item.type==="music"){
     let a=document.createElement("audio");
     a.src=url;
@@ -699,22 +1033,30 @@ async function loadMedia(){
     card.append(a,downloadButton(url,item.name));
     $("songs").append(card);
    }
-  }catch(e){console.warn("Media load failed",e)}
+  }catch(e){
+   console.warn("Media load failed",e);
+  }
  }));
 }
 
 function subscribeToMedia(){
  if(mediaSubscription)sb.removeChannel(mediaSubscription);
+
  mediaSubscription=sb.channel("love-media-"+coupleId)
   .on("postgres_changes",{
-   event:"*",schema:"public",table:"love_media",filter:"couple_id=eq."+coupleId
-  },()=>{loadMedia();loadWallpaperChoices()})
-  .subscribe();
+   event:"*",schema:"public",table:"love_media",
+   filter:"couple_id=eq."+coupleId
+  },()=>{
+   loadMedia();
+   loadWallpaperChoices();
+  }).subscribe();
 }
 
 async function uploadMemory(){
  let f=$("photoVideoFile").files[0],t=f&&fileKind(f);
- if(!f||!["photo","video"].includes(t))return say("mediaMsg","Choose a photo or video.");
+ if(!f||!["photo","video"].includes(t)){
+  return say("mediaMsg","Choose a photo or video.");
+ }
 
  say("mediaMsg","Uploading…");
  $("uploadMemory").disabled=true;
@@ -724,13 +1066,18 @@ async function uploadMemory(){
   $("photoVideoFile").value="";
   await loadMedia();
   say("mediaMsg","Memory added to your space.");
- }catch(e){say("mediaMsg",friendlyError(e))}
- finally{$("uploadMemory").disabled=false}
+ }catch(e){
+  say("mediaMsg",friendlyError(e));
+ }finally{
+  $("uploadMemory").disabled=false;
+ }
 }
 
 async function uploadMusic(){
  let f=$("musicFile").files[0];
- if(!f||fileKind(f)!=="music")return say("musicMsg","Choose an audio file.");
+ if(!f||fileKind(f)!=="music"){
+  return say("musicMsg","Choose an audio file.");
+ }
 
  say("musicMsg","Uploading song…");
  $("uploadMusic").disabled=true;
@@ -740,10 +1087,14 @@ async function uploadMusic(){
   $("musicFile").value="";
   await loadMedia();
   say("musicMsg","Song added to your library.");
- }catch(e){say("musicMsg",friendlyError(e))}
- finally{$("uploadMusic").disabled=false}
+ }catch(e){
+  say("musicMsg",friendlyError(e));
+ }finally{
+  $("uploadMusic").disabled=false;
+ }
 }
 
+/* PHOTO WALLPAPERS */
 const WALL_CACHE="love-space-wallpapers-v1";
 
 function wallpaperCacheKey(path){
@@ -754,9 +1105,11 @@ async function cacheWallpaper(path,url){
  try{
   let response=await fetch(url,{mode:"cors",cache:"no-store"});
   if(!response.ok)throw Error("Wallpaper download failed.");
+
   let cache=await caches.open(WALL_CACHE);
   await cache.put(wallpaperCacheKey(path),response.clone());
   return await response.blob();
+
  }catch(e){
   console.warn("Wallpaper cache:",e);
   return null;
@@ -768,14 +1121,18 @@ async function getWallpaperBlob(path){
   let cache=await caches.open(WALL_CACHE);
   let hit=await cache.match(wallpaperCacheKey(path));
   return hit?await hit.blob():null;
- }catch(_){return null}
+ }catch(_){
+  return null;
+ }
 }
 
 function paintPhotoWallpaper(url,mode){
  document.body.classList.toggle("full-photo-mode",mode==="app");
  document.body.classList.toggle("chat-photo-mode",mode==="chat");
+
  document.body.style.backgroundImage=mode==="app"
   ?`linear-gradient(#09070b88,#09070b99),url("${url}")`:"";
+
  document.body.style.backgroundSize=mode==="app"?"cover":"";
  document.body.style.backgroundPosition=mode==="app"?"center":"";
  document.body.style.backgroundAttachment=mode==="app"?"fixed":"";
@@ -790,7 +1147,10 @@ function paintPhotoWallpaper(url,mode){
 }
 
 async function showSavedPhoto(path,mode){
- if(!path){clearPhotoStyles();return}
+ if(!path){
+  clearPhotoStyles();
+  return;
+ }
 
  let blob=await getWallpaperBlob(path);
 
@@ -814,9 +1174,12 @@ async function showSavedPhoto(path,mode){
    if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);
    wallpaperObjectUrl=URL.createObjectURL(fresh);
    paintPhotoWallpaper(wallpaperObjectUrl,mode);
-  }else paintPhotoWallpaper(url,mode);
-
- }catch(e){say("settingsMsg",friendlyError(e))}
+  }else{
+   paintPhotoWallpaper(url,mode);
+  }
+ }catch(e){
+  say("settingsMsg",friendlyError(e));
+ }
 }
 
 function clearPhotoStyles(){
@@ -877,6 +1240,7 @@ function applyWallpaper(v){
   midnight:"radial-gradient(circle at 50% 0%,#182b4a 0,transparent 45%),#070a12",
   red:"radial-gradient(circle at 50% 0%,#631326 0,transparent 45%),#10070b"
  };
+
  document.body.style.background=b[v]||b.galaxy;
 }
 
@@ -898,7 +1262,9 @@ async function loadWallpaperChoices(){
   select.append(o);
  });
 
- if(selected&&[...select.options].some(o=>o.value===selected))select.value=selected;
+ if(selected&&[...select.options].some(o=>o.value===selected)){
+  select.value=selected;
+ }
  if(currentWallpaperPath)select.value=currentWallpaperPath;
 }
 
@@ -938,7 +1304,9 @@ async function savePhotoWallpaper(){
    if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);
    wallpaperObjectUrl=URL.createObjectURL(blob);
    paintPhotoWallpaper(wallpaperObjectUrl,mode);
-  }else paintPhotoWallpaper(url,mode);
+  }else{
+   paintPhotoWallpaper(url,mode);
+  }
 
   let saved=await sb.from("love_settings").upsert({
    couple_id:coupleId,
@@ -952,7 +1320,9 @@ async function savePhotoWallpaper(){
   currentWallpaperPath=path;
   say("settingsMsg","Shared photo wallpaper saved for both of you. ❤️");
 
- }catch(e){say("settingsMsg",friendlyError(e))}
+ }catch(e){
+  say("settingsMsg",friendlyError(e));
+ }
 }
 
 async function clearPhotoWallpaper(){
@@ -973,7 +1343,9 @@ async function clearPhotoWallpaper(){
   applyWallpaper($("wallpaper").value);
   say("settingsMsg","Photo wallpaper removed. Preset atmosphere restored.");
 
- }catch(e){say("settingsMsg",friendlyError(e))}
+ }catch(e){
+  say("settingsMsg",friendlyError(e));
+ }
 }
 
 async function saveWallpaper(){
@@ -995,7 +1367,9 @@ async function saveWallpaper(){
   applyWallpaper(v);
   say("settingsMsg","Shared atmosphere updated. ❤️");
 
- }catch(e){say("settingsMsg",friendlyError(e))}
+ }catch(e){
+  say("settingsMsg",friendlyError(e));
+ }
 }
 
 function subscribeToSettings(){
@@ -1003,7 +1377,8 @@ function subscribeToSettings(){
 
  settingsSubscription=sb.channel("love-settings-"+coupleId)
   .on("postgres_changes",{
-   event:"*",schema:"public",table:"love_settings",filter:"couple_id=eq."+coupleId
+   event:"*",schema:"public",table:"love_settings",
+   filter:"couple_id=eq."+coupleId
   },async p=>{
    let row=p.new;
    if(!row)return;
@@ -1025,8 +1400,10 @@ function subscribeToSettings(){
   }).subscribe();
 }
 
+/* LOGOUT */
 async function logout(){
- try{await sb.auth.signOut()}catch(e){console.warn(e)}
+ try{await sb.auth.signOut()}
+ catch(e){console.warn(e)}
 
  currentUser=null;
  coupleId=null;
@@ -1034,16 +1411,20 @@ async function logout(){
  partnerUserId=null;
 
  for(let ch of [
-  messageSubscription,settingsSubscription,boardSubscription,reelSubscription,mediaSubscription
+  messageSubscription,settingsSubscription,boardSubscription,
+  reelSubscription,mediaSubscription
  ]){
   if(ch)await sb.removeChannel(ch);
  }
 
- messageSubscription=settingsSubscription=boardSubscription=reelSubscription=mediaSubscription=null;
+ messageSubscription=settingsSubscription=boardSubscription=
+ reelSubscription=mediaSubscription=null;
+
  clearPhotoStyles();
  setView("auth");
 }
 
+/* PUSH NOTIFICATIONS */
 function urlBase64ToUint8Array(v){
  const pad="=".repeat((4-v.length%4)%4);
  const b=(v+pad).replace(/-/g,"+").replace(/_/g,"/");
@@ -1092,12 +1473,14 @@ async function enablePushNotifications(){
   say("pushMsg","Notifications are enabled on this phone. ❤️");
   btn.textContent="Notifications enabled ✓";
 
- }catch(e){say("pushMsg",friendlyError(e))}
- finally{btn.disabled=false}
+ }catch(e){
+  say("pushMsg",friendlyError(e));
+ }finally{
+  btn.disabled=false;
+ }
 }
 
-/* Push function creates the notification record itself.
-   Do not insert a second record from the app. */
+/* PUSH FUNCTION CREATES THE NOTIFICATION RECORD */
 async function notifyPartner(messageText){
  if(!partnerUserId||!coupleId||!navigator.onLine)return;
 
@@ -1119,53 +1502,104 @@ async function notifyPartner(messageText){
  }
 }
 
-/* Shared whiteboard uses the confirmed love_canvas_strokes table. */
+/* SHARED WHITEBOARD */
+const BOARD_THEMES={
+ pink:{background:"#fff0f5",line:"#f7c4d6"},
+ lavender:{background:"#f2edff",line:"#d7c8ff"},
+ blue:{background:"#eaf6ff",line:"#c3e3ff"},
+ cream:{background:"#fff7e8",line:"#f0dfbd"},
+ galaxy:{background:"#171326",line:"#59446f"},
+ rose:{background:"#ffe9ed",line:"#f2b5c2"},
+ white:{background:"#ffffff",line:"#eeeeee"}
+};
+
+function boardBackground(ctx,theme){
+ let t=BOARD_THEMES[theme]||BOARD_THEMES.pink;
+ ctx.fillStyle=t.background;
+ ctx.fillRect(0,0,1200,1600);
+
+ if(theme==="galaxy"){
+  for(let i=0;i<100;i++){
+   let x=(i*173)%1200,y=(i*293)%1600;
+   ctx.fillStyle=i%4===0?"#ffb9d0":"#ffffff";
+   ctx.globalAlpha=.25+(i%5)*.12;
+   ctx.beginPath();
+   ctx.arc(x,y,(i%3)+1,0,Math.PI*2);
+   ctx.fill();
+  }
+  ctx.globalAlpha=1;
+ }
+
+ if(theme==="rose"){
+  let g=ctx.createRadialGradient(600,500,30,600,500,1100);
+  g.addColorStop(0,"#fff4f5");
+  g.addColorStop(1,"#ffdce5");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,1200,1600);
+ }
+}
+
 function boardDrawOne(item){
  let c=$("whiteboard"),ctx=c.getContext("2d"),d=item.stroke_data||{};
 
  if(d.type==="clear"){
-  ctx.clearRect(0,0,c.width,c.height);
+  boardBackground(ctx,boardTheme);
   return;
  }
 
- if(d.type==="text"){
+ if(d.type==="theme"){
+  boardTheme=d.theme||"pink";
+  $("boardTheme").value=boardTheme;
+  boardBackground(ctx,boardTheme);
+  return;
+ }
+
+ if(d.type==="text"||d.type==="sticker"){
+  ctx.save();
   ctx.fillStyle=d.color||"#e52d58";
-  ctx.font=`${d.size||28}px system-ui`;
-  ctx.fillText(d.text||"",(d.x||.08)*c.width,(d.y||.2)*c.height);
+  let size=d.size||42;
+  ctx.font=`${d.type==="sticker"?"normal":"600"} ${size}px system-ui`;
+  ctx.textBaseline="middle";
+  ctx.fillText(d.text||"",d.x*1200,d.y*1600);
+  ctx.restore();
   return;
  }
 
- let pts=d.points||[];
- if(!pts.length)return;
+ if(d.type==="path"){
+  let pts=d.points||[];
+  if(!pts.length)return;
 
- ctx.strokeStyle=d.color||"#e52d58";
- ctx.lineWidth=d.width||5;
- ctx.lineCap="round";
- ctx.lineJoin="round";
- ctx.beginPath();
- ctx.moveTo(pts[0].x*c.width,pts[0].y*c.height);
+  ctx.save();
+  ctx.strokeStyle=d.color||"#e52d58";
+  ctx.lineWidth=d.width||5;
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x*1200,pts[0].y*1600);
 
- for(let i=1;i<pts.length;i++){
-  ctx.lineTo(pts[i].x*c.width,pts[i].y*c.height);
+  for(let i=1;i<pts.length;i++){
+   ctx.lineTo(pts[i].x*1200,pts[i].y*1600);
+  }
+
+  if(pts.length===1){
+   ctx.lineTo(pts[0].x*1200+.5,pts[0].y*1600+.5);
+  }
+
+  ctx.stroke();
+  ctx.restore();
  }
-
- if(pts.length===1){
-  ctx.lineTo(pts[0].x*c.width+.1,pts[0].y*c.height+.1);
- }
-
- ctx.stroke();
 }
 
 function redrawBoard(){
  let c=$("whiteboard"),ctx=c.getContext("2d");
- ctx.clearRect(0,0,c.width,c.height);
 
- let last=-1;
- for(let i=0;i<boardStrokes.length;i++){
-  if(boardStrokes[i].stroke_data?.type==="clear")last=i;
+ boardTheme="pink";
+ $("boardTheme").value="pink";
+ boardBackground(ctx,boardTheme);
+
+ for(let item of boardStrokes){
+  boardDrawOne(item);
  }
-
- boardStrokes.slice(last+1).forEach(boardDrawOne);
 }
 
 async function loadBoard(){
@@ -1218,40 +1652,82 @@ async function saveBoardStroke(stroke){
  say("boardMsg","");
 }
 
+function boardPoint(e){
+ let c=$("whiteboard");
+ let r=c.getBoundingClientRect();
+
+ return{
+  x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+  y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))
+ };
+}
+
+function boardTextAt(point){
+ let text=$("boardText").value.trim();
+
+ if(!text){
+  say("boardMsg","Type your note first.");
+  return;
+ }
+
+ saveBoardStroke({
+  type:"text",
+  text,
+  x:point.x*1200,
+  y:point.y*1600,
+  color:$("boardColor").value,
+  size:42
+ });
+
+ $("boardText").value="";
+ boardMode="draw";
+ say("boardMsg","Your note is being added ❤️");
+}
+
+function boardStickerAt(point,sticker){
+ saveBoardStroke({
+  type:"sticker",
+  text:sticker,
+  x:point.x*1200,
+  y:point.y*1600,
+  color:$("boardColor").value,
+  size:70
+ });
+}
+
 function setupBoard(){
  let c=$("whiteboard");
 
+ boardBackground(c.getContext("2d"),boardTheme);
+
  c.addEventListener("pointerdown",e=>{
+  let point=boardPoint(e);
+
   if(boardMode==="text"){
-   let text=$("boardText").value.trim();
-   if(!text){
-    say("boardMsg","Type a note first.");
-    return;
-   }
+   boardTextAt(point);
+   return;
+  }
 
-   let r=c.getBoundingClientRect();
-   let x=(e.clientX-r.left)/r.width;
-   let y=(e.clientY-r.top)/r.height;
-
-   saveBoardStroke({
-    type:"text",text,x,y,color:$("boardColor").value,size:28
-   });
-
-   $("boardText").value="";
+  if(boardMode==="heart"){
+   boardStickerAt(point,"❤️");
    boardMode="draw";
    return;
   }
 
-  let r=c.getBoundingClientRect();
+  if(boardMode==="star"){
+   boardStickerAt(point,"⭐");
+   boardMode="draw";
+   return;
+  }
+
+  let color=$("boardColor").value;
+  if(boardMode==="eraser")color=BOARD_THEMES[boardTheme].background;
 
   boardActive={
    type:"path",
-   color:$("boardColor").value,
-   width:Number($("boardSize").value),
-   points:[{
-    x:(e.clientX-r.left)/r.width,
-    y:(e.clientY-r.top)/r.height
-   }]
+   color,
+   width:Number($("boardSize").value)*(1200/c.clientWidth),
+   points:[point]
   };
 
   c.setPointerCapture(e.pointerId);
@@ -1260,59 +1736,109 @@ function setupBoard(){
  c.addEventListener("pointermove",e=>{
   if(!boardActive)return;
 
-  let r=c.getBoundingClientRect();
-  let pt={
-   x:(e.clientX-r.left)/r.width,
-   y:(e.clientY-r.top)/r.height
-  };
+  let point=boardPoint(e);
+  let previous=boardActive.points[boardActive.points.length-1];
+  boardActive.points.push(point);
 
-  boardActive.points.push(pt);
-
-  let ctx=c.getContext("2d"),p=boardActive.points;
+  let ctx=c.getContext("2d");
+  ctx.save();
   ctx.strokeStyle=boardActive.color;
   ctx.lineWidth=boardActive.width;
   ctx.lineCap="round";
+  ctx.lineJoin="round";
   ctx.beginPath();
-  ctx.moveTo(p[p.length-2].x*c.width,p[p.length-2].y*c.height);
-  ctx.lineTo(pt.x*c.width,pt.y*c.height);
+  ctx.moveTo(previous.x*1200,previous.y*1600);
+  ctx.lineTo(point.x*1200,point.y*1600);
   ctx.stroke();
+  ctx.restore();
  });
 
  let finish=()=>{
-  if(boardActive){
-   let s=boardActive;
-   boardActive=null;
-   saveBoardStroke(s);
-  }
+  if(!boardActive)return;
+  let stroke=boardActive;
+  boardActive=null;
+  saveBoardStroke(stroke);
  };
 
  c.addEventListener("pointerup",finish);
  c.addEventListener("pointercancel",finish);
-
- $("boardTextMode").onclick=()=>{
-  boardMode="text";
-  say("boardMsg","Tap the whiteboard where your note should appear.");
- };
+ c.addEventListener("lostpointercapture",finish);
 
  $("boardDrawMode").onclick=()=>{
   boardMode="draw";
-  say("boardMsg","Draw with your finger.");
+  say("boardMsg","Draw with your finger ✍️");
  };
 
+ $("boardTextMode").onclick=()=>{
+  boardMode="text";
+  say("boardMsg","Type your note, then tap the canvas where it should appear.");
+ };
+
+ $("boardHeart").onclick=()=>{
+  boardMode="heart";
+  say("boardMsg","Tap anywhere on the canvas to place a heart ❤️");
+ };
+
+ $("boardStar").onclick=()=>{
+  boardMode="star";
+  say("boardMsg","Tap anywhere on the canvas to place a star ⭐");
+ };
+
+ $("boardEraser").onclick=()=>{
+  boardMode="eraser";
+  say("boardMsg","Eraser selected. Draw over what you want to erase.");
+ };
+
+ $("boardTheme").onchange=e=>{
+  let theme=e.target.value;
+  boardTheme=theme;
+  saveBoardStroke({type:"theme",theme});
+ };
+
+ document.querySelectorAll("[data-color]").forEach(b=>{
+  b.onclick=()=>{
+   $("boardColor").value=b.dataset.color;
+   boardMode="draw";
+  };
+ });
+
  $("boardClear").onclick=()=>{
-  if(confirm("Clear the shared whiteboard for both of you?")){
+  if(confirm("Clear the shared canvas for both of you?")){
    saveBoardStroke({type:"clear"});
   }
  };
+
+ $("boardSave").onclick=saveBoardArtwork;
+ $("boardExit").onclick=()=>switchTab("homePanel");
+ $("boardExitBottom").onclick=()=>switchTab("homePanel");
 }
 
+function saveBoardArtwork(){
+ let c=$("whiteboard");
+
+ try{
+  let link=document.createElement("a");
+  link.download="Love-Space-Our-Artwork.png";
+  link.href=c.toDataURL("image/png");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  say("boardMsg","Artwork saved. You can now set it as your phone wallpaper ❤️");
+ }catch(e){
+  say("boardMsg","Could not save the artwork on this browser.");
+ }
+}
+
+/* REELS */
 function reelEmbed(url){
  try{
   let u=new URL(url);
   if(!/(^|\.)instagram\.com$/i.test(u.hostname))return null;
   let m=u.pathname.match(/\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
   return m?`https://www.instagram.com/${m[1]}/${m[2]}/embed/`:null;
- }catch(_){return null}
+ }catch(_){
+  return null;
+ }
 }
 
 async function loadReels(){
@@ -1360,9 +1886,11 @@ async function loadReels(){
   share.style.width="100%";
   share.style.marginTop="9px";
   share.textContent="Share to our chat";
-  share.onclick=()=>sendChatText("🎬 "+(item.caption?item.caption+" — ":"")+item.reel_url);
-  card.append(share);
+  share.onclick=()=>sendChatText(
+   "🎬 "+(item.caption?item.caption+" — ":"")+item.reel_url
+  );
 
+  card.append(share);
   box.append(card);
  }
 }
@@ -1390,8 +1918,11 @@ async function addReel(){
   await loadReels();
   say("reelMsg","Reel added to your shared space ❤️");
 
- }catch(e){say("reelMsg",friendlyError(e))}
- finally{$("addReel").disabled=false}
+ }catch(e){
+  say("reelMsg",friendlyError(e));
+ }finally{
+  $("addReel").disabled=false;
+ }
 }
 
 function subscribeToReels(){
@@ -1399,12 +1930,16 @@ function subscribeToReels(){
 
  reelSubscription=sb.channel("love-reels-"+coupleId)
   .on("postgres_changes",{
-   event:"*",schema:"public",table:"love_reels",filter:"couple_id=eq."+coupleId
+   event:"*",schema:"public",table:"love_reels",
+   filter:"couple_id=eq."+coupleId
   },loadReels).subscribe();
 }
 
+/* SEND REEL TO CHAT */
 async function sendChatText(text){
- let content=JSON.stringify({nickname:currentNickname||"Partner",text});
+ let content=JSON.stringify({
+  nickname:currentNickname||"Partner",text
+ });
 
  let r=await sb.from("love_messages").insert({
   couple_id:coupleId,user_id:currentUser.id,content
@@ -1417,11 +1952,12 @@ async function sendChatText(text){
 
  messagesById.set(r.data.id,r.data);
  await renderMessages();
- $("messages").scrollTop=$("messages").scrollHeight;
+ scrollChatToLatest();
  notifyPartner(text);
  switchTab("chatPanel");
 }
 
+/* NAVIGATION */
 function switchTab(id){
  [
   "homePanel","chatPanel","mediaPanel","musicPanel",
@@ -1431,8 +1967,15 @@ function switchTab(id){
  document.querySelectorAll("[data-tab]").forEach(b=>{
   b.classList.toggle("secondary",b.dataset.tab!==id);
  });
+
+ $("boardPanel").classList.toggle("board-fullscreen",id==="boardPanel");
+
+ if(id==="chatPanel"){
+  scrollChatToLatest();
+ }
 }
 
+/* INSTALL APP */
 function setupInstall(){
  const btn=$("installAppBtn"),help=$("installHelp");
 
@@ -1477,6 +2020,7 @@ function setupInstall(){
  };
 }
 
+/* NETWORK */
 function updateNetwork(){
  let online=navigator.onLine;
  $("netState").textContent=online?"● Online":"● Offline";
@@ -1484,6 +2028,7 @@ function updateNetwork(){
  if(online)flushQueue();
 }
 
+/* START APP */
 async function init(){
  setupInstall();
  setupAutoUpdates();
@@ -1524,7 +2069,9 @@ async function init(){
  };
 
  $("wallpaperMode").onchange=()=>{
-  if(currentWallpaperPath)showSavedPhoto(currentWallpaperPath,$("wallpaperMode").value);
+  if(currentWallpaperPath){
+   showSavedPhoto(currentWallpaperPath,$("wallpaperMode").value);
+  }
  };
 
  $("refreshBtn").onclick=loadMessages;
@@ -1563,8 +2110,13 @@ async function init(){
 
  if(r.data.session){
   currentUser=r.data.session.user;
-  try{await continueAfterLogin()}
-  catch(e){setView("auth");say("authMsg",friendlyError(e))}
+
+  try{
+   await continueAfterLogin();
+  }catch(e){
+   setView("auth");
+   say("authMsg",friendlyError(e));
+  }
  }else{
   setView("auth");
  }
