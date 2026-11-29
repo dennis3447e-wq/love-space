@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -100,34 +101,19 @@ h3{margin:8px 0}
 
 /* FULL-SCREEN WHITEBOARD */
 #boardPanel.board-fullscreen{
- position:fixed!important;
- inset:0!important;
- z-index:1000!important;
- width:100%!important;
- height:100vh!important;
- height:100dvh!important;
- max-width:none!important;
- margin:0!important;
- padding:12px!important;
- border:0!important;
- border-radius:0!important;
- overflow-y:auto!important;
- background:
- radial-gradient(circle at 15% 5%,#351326 0,transparent 34%),
+ position:fixed!important;inset:0!important;z-index:1000!important;
+ width:100%!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:12px!important;
+ border:0!important;border-radius:0!important;overflow-y:auto!important;
+ background:radial-gradient(circle at 15% 5%,#351326 0,transparent 34%),
  radial-gradient(circle at 90% 35%,#21143a 0,transparent 32%),#09070b!important;
 }
-.board-heading{
- display:flex;align-items:center;justify-content:space-between;
- gap:8px;margin-bottom:8px;
-}
+.board-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .board-heading h2{margin:0}
-.board-tools{
- display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0;
-}
+.board-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0}
 .board-tools label{
- display:flex;align-items:center;gap:5px;
- background:#21151e;border:1px solid var(--line);
- border-radius:10px;padding:6px 8px;
+ display:flex;align-items:center;gap:5px;background:#21151e;
+ border:1px solid var(--line);border-radius:10px;padding:6px 8px;
 }
 .board-tools input,.board-tools select{
  background:#100c12;color:#fff;border:1px solid var(--line);
@@ -141,16 +127,11 @@ h3{margin:8px 0}
 }
 .board-wrap{
  position:relative;width:100%;height:calc(100dvh - 260px);
- min-height:340px;max-height:900px;
- border-radius:17px;overflow:hidden;
- border:2px solid #f2d5df;
- background:#fff;
+ min-height:340px;max-height:900px;border-radius:17px;overflow:hidden;
+ border:2px solid #f2d5df;background:#fff;
  box-shadow:0 8px 35px #0008;
 }
-#whiteboard{
- display:block;width:100%;height:100%;
- touch-action:none;background:#fff;
-}
+#whiteboard{display:block;width:100%;height:100%;touch-action:none;background:#fff}
 .board-hint{font-size:11px;color:var(--muted);margin:8px 0}
 .board-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .board-bottom button{flex:1;min-width:110px}
@@ -160,13 +141,8 @@ h3{margin:8px 0}
  .board-tools{gap:5px}
  .board-tools button{padding:8px 9px}
 }
-.reel-card{
- background:#0d0a10;border:1px solid var(--line);
- border-radius:15px;padding:10px;margin:12px 0;overflow:hidden;
-}
-.reel-card iframe{
- width:100%;height:470px;border:0;border-radius:10px;background:#000;
-}
+.reel-card{background:#0d0a10;border:1px solid var(--line);border-radius:15px;padding:10px;margin:12px 0;overflow:hidden}
+.reel-card iframe{width:100%;height:470px;border:0;border-radius:10px;background:#000}
 .reel-card a{color:#ff9ab0;overflow-wrap:anywhere}
 </style>
 </head>
@@ -283,7 +259,7 @@ h3{margin:8px 0}
  <div class="board-heading">
   <div>
    <h2>Our little world 🤍</h2>
-   <div class="muted small">A shared canvas, just for the two of you</div>
+   <div class="muted small">Draw together. See each other's strokes as they happen.</div>
   </div>
   <button id="boardExit" class="secondary" type="button">Close ✕</button>
  </div>
@@ -291,12 +267,12 @@ h3{margin:8px 0}
  <div class="board-tools">
   <label class="small">Theme
    <select id="boardTheme">
-    <option value="pink">Soft pink</option>
+    <option value="pink">Pink hearts</option>
     <option value="lavender">Lavender dream</option>
-    <option value="blue">Baby blue</option>
-    <option value="cream">Warm cream</option>
+    <option value="blue">Baby blue sky</option>
+    <option value="cream">Warm paper</option>
     <option value="galaxy">Midnight galaxy</option>
-    <option value="rose">Rose garden</option>
+    <option value="rose">Romantic rose</option>
     <option value="white">Clean white</option>
    </select>
   </label>
@@ -334,10 +310,10 @@ h3{margin:8px 0}
  </div>
 
  <div class="board-bottom">
-  <button id="boardSave">Save artwork ⬇️</button>
+  <button id="boardSave">Save phone wallpaper 📱</button>
   <button id="boardExitBottom" class="secondary">Back to Love Space</button>
  </div>
- <p class="board-hint">Both of you can draw here at the same time. Changes appear live on each phone. Save artwork to download it and set it as your phone wallpaper.</p>
+ <p class="board-hint">Your strokes appear on your partner's canvas while you draw. Notes, stickers and themes sync too. Save your shared creation as a portrait phone wallpaper, then set it from your Gallery.</p>
  <p id="boardMsg" class="status"></p>
 </section>
 
@@ -435,12 +411,9 @@ function friendlyError(e){
 /* AUTOMATIC APP UPDATES */
 async function checkForAppUpdate(){
  if(!("serviceWorker" in navigator))return;
-
  try{
   if(!updateRegistration){
-   updateRegistration=await navigator.serviceWorker.register("./sw.js",{
-    updateViaCache:"none"
-   });
+   updateRegistration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
   }
   await updateRegistration.update();
  }catch(e){
@@ -450,21 +423,16 @@ async function checkForAppUpdate(){
 
 function setupAutoUpdates(){
  if(!("serviceWorker" in navigator))return;
-
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(updateReloading)return;
   updateReloading=true;
   window.location.reload();
  });
-
  window.addEventListener("pageshow",checkForAppUpdate);
-
  document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible")checkForAppUpdate();
  });
-
  checkForAppUpdate();
-
  setInterval(()=>{
   if(document.visibilityState==="visible")checkForAppUpdate();
  },30*60*1000);
@@ -477,24 +445,18 @@ async function authAction(kind){
   say("authMsg","Enter your email and a password with at least 8 characters.");
   return;
  }
-
  say("authMsg",kind==="signup"?"Creating account…":"Logging in…");
-
  try{
   let r=kind==="signup"
    ?await sb.auth.signUp({email,password})
    :await sb.auth.signInWithPassword({email,password});
-
   if(r.error)throw r.error;
-
   if(kind==="signup"&&!r.data.session){
    say("authMsg","Account created, but no active session was returned. Please log in.");
    return;
   }
-
   currentUser=r.data.user;
   await continueAfterLogin();
-
  }catch(e){
   say("authMsg",friendlyError(e));
  }
@@ -503,13 +465,11 @@ async function authAction(kind){
 async function continueAfterLogin(){
  let {data,error}=await sb.from("love_couple_members")
   .select("couple_id").eq("user_id",currentUser.id).maybeSingle();
-
  if(error){
   setView("setup");
   say("setupMsg",friendlyError(error));
   return;
  }
-
  if(data?.couple_id){
   coupleId=data.couple_id;
   try{await loadSpace()}
@@ -523,23 +483,18 @@ async function continueAfterLogin(){
 async function createSpace(){
  let name=$("nickname").value.trim();
  if(!name)return say("setupMsg","Choose your name or nickname first.");
-
  currentNickname=name.slice(0,25);
  localStorage.setItem(nicknameKey,currentNickname);
  say("setupMsg","Creating your universe…");
  $("createBtn").disabled=true;
-
  try{
   let r=await sb.rpc("create_love_couple");
   if(r.error)throw r.error;
-
   let d=Array.isArray(r.data)?r.data[0]:r.data;
   if(!d?.couple_id||!d?.invite_code)throw Error("The database did not return the new space details.");
-
   coupleId=d.couple_id;
   inviteCode=d.invite_code;
   await loadSpace();
-
  }catch(e){
   say("setupMsg",friendlyError(e));
  }finally{
@@ -550,22 +505,17 @@ async function createSpace(){
 async function joinSpace(){
  let name=$("nickname").value.trim(),code=$("inviteInput").value.trim();
  if(!name||!code)return say("setupMsg","Enter your nickname and invitation code.");
-
  currentNickname=name.slice(0,25);
  localStorage.setItem(nicknameKey,currentNickname);
  say("setupMsg","Joining your universe…");
  $("joinBtn").disabled=true;
-
  try{
   let r=await sb.rpc("join_love_couple",{p_invite_code:code});
   if(r.error)throw r.error;
   if(!r.data)throw Error("The database did not return a space ID.");
-
   coupleId=typeof r.data==="string"?r.data:(r.data.couple_id||r.data.id);
   if(!coupleId)throw Error("The database did not return a valid space ID.");
-
   await loadSpace();
-
  }catch(e){
   say("setupMsg",friendlyError(e));
  }finally{
@@ -576,44 +526,33 @@ async function joinSpace(){
 /* LOAD THE COUPLE SPACE */
 async function loadSpace(){
  if(!coupleId)throw Error("Missing Love Space ID.");
-
  let m=await sb.from("love_couple_members")
   .select("user_id").eq("couple_id",coupleId);
-
  if(m.error)throw m.error;
  if(!m.data?.some(x=>x.user_id===currentUser.id)){
   throw Error("This account is not a member of this Love Space.");
  }
-
  partnerUserId=m.data.find(x=>x.user_id!==currentUser.id)?.user_id||null;
-
  let r=await sb.from("love_couples")
   .select("name,invite_code").eq("id",coupleId).single();
-
  if(r.error)throw r.error;
-
  inviteCode=r.data.invite_code;
  $("spaceTitle").textContent=r.data.name||"Our Universe";
  $("inviteCode").textContent=inviteCode||"------";
  setView("app");
-
  hasLoadedMessages=false;
  messagesById.clear();
  renderedMessages.clear();
-
  await Promise.all([
   loadMessages(),loadMedia(),loadWallpaper(),loadBoard(),loadReels()
  ]);
-
  subscribeToMessages();
  subscribeToSettings();
  subscribeToBoard();
  subscribeToReels();
  subscribeToMedia();
-
  await flushQueue();
  updateNetwork();
-
  if(new URLSearchParams(location.search).get("open")==="chat"){
   switchTab("chatPanel");
  }
@@ -628,11 +567,8 @@ function parseContent(raw){
 function scrollChatToLatest(){
  let box=$("messages");
  if(!box)return;
-
  requestAnimationFrame(()=>{
-  requestAnimationFrame(()=>{
-   box.scrollTop=box.scrollHeight;
-  });
+  requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
  });
 }
 
@@ -641,15 +577,12 @@ async function loadMessages(){
   .select("id,user_id,content,created_at,edited_at,deleted_at,deleted_by")
   .eq("couple_id",coupleId)
   .order("created_at",{ascending:false}).limit(150);
-
  if(r.error){
   say("chatMsg",friendlyError(r.error));
   return;
  }
-
  messagesById.clear();
  (r.data||[]).reverse().forEach(x=>messagesById.set(x.id,x));
-
  await renderMessages();
  await markPartnerMessagesRead([...messagesById.values()]);
 }
@@ -658,101 +591,77 @@ async function renderMessages(){
  let box=$("messages");
  let rows=[...messagesById.values()]
   .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
-
  let near=box.scrollHeight-box.scrollTop-box.clientHeight<100;
  let own=rows.filter(x=>x.user_id===currentUser.id&&!x.deleted_at).map(x=>x.id);
  let read=new Set();
-
  if(partnerUserId&&own.length){
   let rr=await sb.from("love_message_receipts")
    .select("message_id").eq("couple_id",coupleId)
    .eq("reader_id",partnerUserId).in("message_id",own);
-
   if(!rr.error)(rr.data||[]).forEach(x=>read.add(x.message_id));
  }
-
  let keep=new Set();
-
  for(let row of rows){
   keep.add(row.id);
-
   let p=parseContent(row.content);
   let mine=row.user_id===currentUser.id;
   let isRead=read.has(row.id);
-  let sig=JSON.stringify([
-   row.content,row.edited_at,row.deleted_at,row.created_at,isRead
-  ]);
-
+  let sig=JSON.stringify([row.content,row.edited_at,row.deleted_at,row.created_at,isRead]);
   let div=renderedMessages.get(row.id);
-
   if(!div){
    div=document.createElement("div");
    renderedMessages.set(row.id,div);
    box.append(div);
   }
-
   if(div.dataset.sig===sig)continue;
-
   div.dataset.sig=sig;
   div.className="bubble"+(mine?" mine":"")+(row.deleted_at?" deleted":"");
-
   let head=document.createElement("small");
   let name=document.createElement("span");
   name.textContent=p.nickname||"Partner";
   head.append(name);
-
   if(row.edited_at&&!row.deleted_at){
    let ed=document.createElement("span");
    ed.textContent="edited";
    head.append(ed);
   }
-
   if(mine&&!row.deleted_at){
    let tick=document.createElement("span");
    tick.className="ticks"+(isRead?" read":"");
    tick.textContent=isRead?"✓✓":"✓";
    head.append(tick);
   }
-
   let body=document.createElement("div");
   body.className="body";
   body.textContent=row.deleted_at?"This message was deleted":p.text||"";
-
   let time=document.createElement("div");
   time.className="pill";
   time.style.marginTop="5px";
   time.textContent=row.created_at
    ?new Date(row.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})
    :"";
-
   div.replaceChildren(head,body,time);
-
   if(mine&&!row.deleted_at){
    let tools=document.createElement("div");
    tools.className="tools";
-
    let edit=document.createElement("button");
    edit.className="ghost";
    edit.textContent="Edit";
    edit.onclick=()=>editMessage(row);
-
    let del=document.createElement("button");
    del.className="ghost";
    del.textContent="Delete";
    del.onclick=()=>deleteMessage(row);
-
    tools.append(edit,del);
    div.append(tools);
   }
  }
-
  for(let [id,node] of renderedMessages){
   if(!keep.has(id)){
    node.remove();
    renderedMessages.delete(id);
   }
  }
-
  if(!hasLoadedMessages||near)box.scrollTop=box.scrollHeight;
  hasLoadedMessages=true;
 }
@@ -761,46 +670,35 @@ async function editMessage(row){
  let p=parseContent(row.content);
  let next=prompt("Edit your message",p.text||"");
  if(next===null)return;
-
  next=next.trim();
  if(!next)return alert("A message cannot be empty.");
-
  let content=JSON.stringify({...p,text:next});
-
  let r=await sb.from("love_messages").update({
   content,edited_at:new Date().toISOString()
  }).eq("id",row.id).eq("user_id",currentUser.id);
-
  if(r.error)return say("chatMsg",friendlyError(r.error));
-
  row.content=content;
  row.edited_at=new Date().toISOString();
  messagesById.set(row.id,row);
-
  await renderMessages();
  say("chatMsg","Message updated.");
 }
 
 async function deleteMessage(row){
  if(!confirm("Delete this message for both of you?"))return;
-
  let r=await sb.from("love_messages").update({
   deleted_at:new Date().toISOString(),deleted_by:currentUser.id
  }).eq("id",row.id).eq("user_id",currentUser.id);
-
  if(r.error)return say("chatMsg",friendlyError(r.error));
-
  row.deleted_at=new Date().toISOString();
  row.deleted_by=currentUser.id;
  messagesById.set(row.id,row);
-
  await renderMessages();
  say("chatMsg","Message deleted for both of you.");
 }
 
 function subscribeToMessages(){
  if(messageSubscription)sb.removeChannel(messageSubscription);
-
  messageSubscription=sb.channel("love-messages-"+coupleId)
   .on("postgres_changes",{
    event:"*",schema:"public",table:"love_messages",
@@ -808,12 +706,8 @@ function subscribeToMessages(){
   },async p=>{
    if(p.eventType==="DELETE")messagesById.delete(p.old.id);
    else messagesById.set(p.new.id,p.new);
-
    await renderMessages();
-
-   if(p.new?.user_id!==currentUser.id){
-    markPartnerMessagesRead([p.new]);
-   }
+   if(p.new?.user_id!==currentUser.id)markPartnerMessagesRead([p.new]);
   })
   .on("postgres_changes",{
    event:"*",schema:"public",table:"love_message_receipts",
@@ -825,14 +719,11 @@ function subscribeToMessages(){
 async function markPartnerMessagesRead(rows){
  let unseen=rows.filter(x=>x.user_id!==currentUser.id&&!x.deleted_at);
  if(!unseen.length||!navigator.onLine)return;
-
  let data=unseen.map(x=>({
   message_id:x.id,couple_id:coupleId,reader_id:currentUser.id
  }));
-
  let r=await sb.from("love_message_receipts")
   .upsert(data,{onConflict:"message_id,reader_id",ignoreDuplicates:true});
-
  if(r.error)console.warn("Read receipt:",r.error.message);
 }
 
@@ -840,7 +731,6 @@ function pending(){
  try{return JSON.parse(localStorage.getItem(queueKey+coupleId)||"[]")}
  catch(_){return[]}
 }
-
 function savePending(q){
  localStorage.setItem(queueKey+coupleId,JSON.stringify(q));
 }
@@ -848,11 +738,7 @@ function savePending(q){
 async function sendMessage(){
  let text=$("messageInput").value.trim();
  if(!text)return;
-
- let content=JSON.stringify({
-  nickname:currentNickname||"Partner",text
- });
-
+ let content=JSON.stringify({nickname:currentNickname||"Partner",text});
  if(!navigator.onLine){
   let q=pending();
   q.push({content,created_at:new Date().toISOString()});
@@ -861,24 +747,18 @@ async function sendMessage(){
   say("chatMsg","Saved on this phone. It will send when you're online.");
   return;
  }
-
  $("sendBtn").disabled=true;
-
  try{
   let r=await sb.from("love_messages").insert({
    couple_id:coupleId,user_id:currentUser.id,content
   }).select().single();
-
   if(r.error)throw r.error;
-
   messagesById.set(r.data.id,r.data);
   await renderMessages();
   scrollChatToLatest();
-
   $("messageInput").value="";
   say("chatMsg","");
   notifyPartner(text);
-
  }catch(e){
   if(!navigator.onLine){
    let q=pending();
@@ -886,9 +766,7 @@ async function sendMessage(){
    savePending(q);
    $("messageInput").value="";
    say("chatMsg","Connection lost. Message saved to send later.");
-  }else{
-   say("chatMsg",friendlyError(e));
-  }
+  }else say("chatMsg",friendlyError(e));
  }finally{
   $("sendBtn").disabled=false;
  }
@@ -896,29 +774,18 @@ async function sendMessage(){
 
 async function flushQueue(){
  if(!navigator.onLine||!coupleId)return;
-
  let q=pending();
  if(!q.length)return;
-
  let left=[];
-
  for(let i=0;i<q.length;i++){
   let item=q[i];
-
   let r=await sb.from("love_messages").insert({
    couple_id:coupleId,user_id:currentUser.id,content:item.content
   }).select().single();
-
-  if(r.error){
-   left=q.slice(i);
-   break;
-  }
-
+  if(r.error){left=q.slice(i);break;}
   notifyPartner(parseContent(item.content).text||"You have a new message");
  }
-
  savePending(left);
-
  if(!left.length){
   say("chatMsg","Your offline messages have been sent.");
   await loadMessages();
@@ -936,29 +803,19 @@ function fileKind(f){
 async function uploadFile(file,type,progressId){
  if(!file)throw Error("Choose a file first.");
  if(file.size>100*1024*1024)throw Error("Choose a file smaller than 100 MB.");
-
- let ext=(file.name.split(".").pop()||"file")
-  .replace(/[^a-zA-Z0-9]/g,"").slice(0,10);
-
+ let ext=(file.name.split(".").pop()||"file").replace(/[^a-zA-Z0-9]/g,"").slice(0,10);
  let path=coupleId+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;
  let bucket=type==="music"?"love-music":type==="photo"?"love-photos":"love-videos";
-
  $(progressId).style.width="15%";
-
  let u=await sb.storage.from(bucket).upload(path,file,{
   upsert:false,contentType:file.type||"application/octet-stream"
  });
-
  if(u.error)throw u.error;
-
  $(progressId).style.width="75%";
-
  let r=await sb.from("love_media").insert({
   couple_id:coupleId,user_id:currentUser.id,type,path,name:file.name
  });
-
  if(r.error)throw r.error;
-
  $(progressId).style.width="100%";
  setTimeout(()=>$(progressId).style.width="0",1200);
 }
@@ -988,27 +845,22 @@ async function loadMedia(){
   .select("id,type,path,name,created_at")
   .eq("couple_id",coupleId)
   .order("created_at",{ascending:false}).limit(80);
-
  if(r.error){
   say("mediaMsg",friendlyError(r.error));
   say("musicMsg",friendlyError(r.error));
   return;
  }
-
  $("memories").replaceChildren();
  $("songs").replaceChildren();
-
  await Promise.all((r.data||[]).map(async item=>{
   try{
    let url=await signedUrl(item.type,item.path);
    let card=document.createElement("div");
    card.className="mediaItem";
-
    let title=document.createElement("div");
    title.className="small";
    title.textContent=item.name||"Shared file";
    card.append(title);
-
    if(item.type==="photo"){
     let img=document.createElement("img");
     img.loading="lazy";
@@ -1016,32 +868,23 @@ async function loadMedia(){
     img.alt=item.name||"Shared photo";
     card.append(img,downloadButton(url,item.name));
     $("memories").append(card);
-
    }else if(item.type==="video"){
     let v=document.createElement("video");
-    v.src=url;
-    v.controls=true;
-    v.preload="metadata";
+    v.src=url;v.controls=true;v.preload="metadata";
     card.append(v,downloadButton(url,item.name));
     $("memories").append(card);
-
    }else if(item.type==="music"){
     let a=document.createElement("audio");
-    a.src=url;
-    a.controls=true;
-    a.preload="none";
+    a.src=url;a.controls=true;a.preload="none";
     card.append(a,downloadButton(url,item.name));
     $("songs").append(card);
    }
-  }catch(e){
-   console.warn("Media load failed",e);
-  }
+  }catch(e){console.warn("Media load failed",e)}
  }));
 }
 
 function subscribeToMedia(){
  if(mediaSubscription)sb.removeChannel(mediaSubscription);
-
  mediaSubscription=sb.channel("love-media-"+coupleId)
   .on("postgres_changes",{
    event:"*",schema:"public",table:"love_media",
@@ -1054,44 +897,30 @@ function subscribeToMedia(){
 
 async function uploadMemory(){
  let f=$("photoVideoFile").files[0],t=f&&fileKind(f);
- if(!f||!["photo","video"].includes(t)){
-  return say("mediaMsg","Choose a photo or video.");
- }
-
+ if(!f||!["photo","video"].includes(t))return say("mediaMsg","Choose a photo or video.");
  say("mediaMsg","Uploading…");
  $("uploadMemory").disabled=true;
-
  try{
   await uploadFile(f,t,"memoryProgress");
   $("photoVideoFile").value="";
   await loadMedia();
   say("mediaMsg","Memory added to your space.");
- }catch(e){
-  say("mediaMsg",friendlyError(e));
- }finally{
-  $("uploadMemory").disabled=false;
- }
+ }catch(e){say("mediaMsg",friendlyError(e))}
+ finally{$("uploadMemory").disabled=false}
 }
 
 async function uploadMusic(){
  let f=$("musicFile").files[0];
- if(!f||fileKind(f)!=="music"){
-  return say("musicMsg","Choose an audio file.");
- }
-
+ if(!f||fileKind(f)!=="music")return say("musicMsg","Choose an audio file.");
  say("musicMsg","Uploading song…");
  $("uploadMusic").disabled=true;
-
  try{
   await uploadFile(f,"music","musicProgress");
   $("musicFile").value="";
   await loadMedia();
   say("musicMsg","Song added to your library.");
- }catch(e){
-  say("musicMsg",friendlyError(e));
- }finally{
-  $("uploadMusic").disabled=false;
- }
+ }catch(e){say("musicMsg",friendlyError(e))}
+ finally{$("uploadMusic").disabled=false}
 }
 
 /* PHOTO WALLPAPERS */
@@ -1105,11 +934,9 @@ async function cacheWallpaper(path,url){
  try{
   let response=await fetch(url,{mode:"cors",cache:"no-store"});
   if(!response.ok)throw Error("Wallpaper download failed.");
-
   let cache=await caches.open(WALL_CACHE);
   await cache.put(wallpaperCacheKey(path),response.clone());
   return await response.blob();
-
  }catch(e){
   console.warn("Wallpaper cache:",e);
   return null;
@@ -1121,22 +948,17 @@ async function getWallpaperBlob(path){
   let cache=await caches.open(WALL_CACHE);
   let hit=await cache.match(wallpaperCacheKey(path));
   return hit?await hit.blob():null;
- }catch(_){
-  return null;
- }
+ }catch(_){return null}
 }
 
 function paintPhotoWallpaper(url,mode){
  document.body.classList.toggle("full-photo-mode",mode==="app");
  document.body.classList.toggle("chat-photo-mode",mode==="chat");
-
  document.body.style.backgroundImage=mode==="app"
   ?`linear-gradient(#09070b88,#09070b99),url("${url}")`:"";
-
  document.body.style.backgroundSize=mode==="app"?"cover":"";
  document.body.style.backgroundPosition=mode==="app"?"center":"";
  document.body.style.backgroundAttachment=mode==="app"?"fixed":"";
-
  let box=$("messages");
  if(box){
   box.style.backgroundImage=mode==="chat"
@@ -1147,39 +969,27 @@ function paintPhotoWallpaper(url,mode){
 }
 
 async function showSavedPhoto(path,mode){
- if(!path){
-  clearPhotoStyles();
-  return;
- }
-
+ if(!path){clearPhotoStyles();return}
  let blob=await getWallpaperBlob(path);
-
  if(blob){
   if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);
   wallpaperObjectUrl=URL.createObjectURL(blob);
   paintPhotoWallpaper(wallpaperObjectUrl,mode);
   return;
  }
-
  if(!navigator.onLine){
   say("settingsMsg","This wallpaper is not cached on this phone yet. Connect once to save it for offline use.");
   return;
  }
-
  try{
   let url=await signedUrl("photo",path);
   let fresh=await cacheWallpaper(path,url);
-
   if(fresh){
    if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);
    wallpaperObjectUrl=URL.createObjectURL(fresh);
    paintPhotoWallpaper(wallpaperObjectUrl,mode);
-  }else{
-   paintPhotoWallpaper(url,mode);
-  }
- }catch(e){
-  say("settingsMsg",friendlyError(e));
- }
+  }else paintPhotoWallpaper(url,mode);
+ }catch(e){say("settingsMsg",friendlyError(e))}
 }
 
 function clearPhotoStyles(){
@@ -1187,13 +997,11 @@ function clearPhotoStyles(){
   URL.revokeObjectURL(wallpaperObjectUrl);
   wallpaperObjectUrl=null;
  }
-
  document.body.classList.remove("full-photo-mode","chat-photo-mode");
  document.body.style.backgroundImage="";
  document.body.style.backgroundSize="";
  document.body.style.backgroundPosition="";
  document.body.style.backgroundAttachment="";
-
  let box=$("messages");
  if(box)box.style.backgroundImage="";
 }
@@ -1202,34 +1010,20 @@ async function loadWallpaper(){
  let r=await sb.from("love_settings")
   .select("wallpaper,wallpaper_path")
   .eq("couple_id",coupleId).maybeSingle();
-
- if(r.error){
-  say("settingsMsg",friendlyError(r.error));
-  return;
- }
-
+ if(r.error){say("settingsMsg",friendlyError(r.error));return}
  let v=r.data?.wallpaper||"galaxy";
  let stored=r.data?.wallpaper_path||"";
  let mode="chat",path=stored;
-
  if(stored.startsWith("app::")){
-  mode="app";
-  path=stored.slice(5);
+  mode="app";path=stored.slice(5);
  }else if(stored.startsWith("chat::")){
-  mode="chat";
-  path=stored.slice(6);
+  mode="chat";path=stored.slice(6);
  }
-
  currentWallpaperPath=path||null;
  $("wallpaper").value=v;
  $("wallpaperMode").value=mode;
-
  if(path)await showSavedPhoto(path,mode);
- else{
-  clearPhotoStyles();
-  applyWallpaper(v);
- }
-
+ else{clearPhotoStyles();applyWallpaper(v)}
  await loadWallpaperChoices();
 }
 
@@ -1240,7 +1034,6 @@ function applyWallpaper(v){
   midnight:"radial-gradient(circle at 50% 0%,#182b4a 0,transparent 45%),#070a12",
   red:"radial-gradient(circle at 50% 0%,#631326 0,transparent 45%),#10070b"
  };
-
  document.body.style.background=b[v]||b.galaxy;
 }
 
@@ -1249,22 +1042,15 @@ async function loadWallpaperChoices(){
   .select("id,path,name,created_at")
   .eq("couple_id",coupleId).eq("type","photo")
   .order("created_at",{ascending:false}).limit(80);
-
  if(r.error)return;
-
  let select=$("sharedWallpaper"),selected=select.value;
  select.innerHTML='<option value="">Choose a shared photo…</option>';
-
  (r.data||[]).forEach(item=>{
   let o=document.createElement("option");
-  o.value=item.path;
-  o.textContent=item.name||"Shared photo";
+  o.value=item.path;o.textContent=item.name||"Shared photo";
   select.append(o);
  });
-
- if(selected&&[...select.options].some(o=>o.value===selected)){
-  select.value=selected;
- }
+ if(selected&&[...select.options].some(o=>o.value===selected))select.value=selected;
  if(currentWallpaperPath)select.value=currentWallpaperPath;
 }
 
@@ -1272,109 +1058,75 @@ async function savePhotoWallpaper(){
  let file=$("wallpaperPhoto").files[0];
  let path=$("sharedWallpaper").value;
  let mode=$("wallpaperMode").value;
-
  say("settingsMsg","Saving shared photo wallpaper…");
-
  try{
   if(file){
    if(!file.type.startsWith("image/"))throw Error("Choose an image file.");
    if(file.size>20*1024*1024)throw Error("Choose an image smaller than 20 MB.");
-
    await uploadFile(file,"photo","memoryProgress");
-
    let q=await sb.from("love_media").select("path")
     .eq("couple_id",coupleId).eq("user_id",currentUser.id)
     .eq("type","photo").order("created_at",{ascending:false})
     .limit(1).single();
-
    if(q.error)throw q.error;
-
    path=q.data.path;
    $("wallpaperPhoto").value="";
    await loadMedia();
    await loadWallpaperChoices();
   }
-
   if(!path)throw Error("Choose a photo from your phone or Memories first.");
-
   let url=await signedUrl("photo",path);
   let blob=await cacheWallpaper(path,url);
-
   if(blob){
    if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);
    wallpaperObjectUrl=URL.createObjectURL(blob);
    paintPhotoWallpaper(wallpaperObjectUrl,mode);
-  }else{
-   paintPhotoWallpaper(url,mode);
-  }
-
+  }else paintPhotoWallpaper(url,mode);
   let saved=await sb.from("love_settings").upsert({
    couple_id:coupleId,
    wallpaper:$("wallpaper").value,
    wallpaper_path:(mode==="app"?"app::":"chat::")+path,
    updated_at:new Date().toISOString()
   },{onConflict:"couple_id"});
-
   if(saved.error)throw saved.error;
-
   currentWallpaperPath=path;
   say("settingsMsg","Shared photo wallpaper saved for both of you. ❤️");
-
- }catch(e){
-  say("settingsMsg",friendlyError(e));
- }
+ }catch(e){say("settingsMsg",friendlyError(e))}
 }
 
 async function clearPhotoWallpaper(){
  say("settingsMsg","Removing photo wallpaper…");
-
  try{
   let r=await sb.from("love_settings").upsert({
-   couple_id:coupleId,
-   wallpaper:$("wallpaper").value,
-   wallpaper_path:null,
-   updated_at:new Date().toISOString()
+   couple_id:coupleId,wallpaper:$("wallpaper").value,
+   wallpaper_path:null,updated_at:new Date().toISOString()
   },{onConflict:"couple_id"});
-
   if(r.error)throw r.error;
-
   currentWallpaperPath=null;
   clearPhotoStyles();
   applyWallpaper($("wallpaper").value);
   say("settingsMsg","Photo wallpaper removed. Preset atmosphere restored.");
-
- }catch(e){
-  say("settingsMsg",friendlyError(e));
- }
+ }catch(e){say("settingsMsg",friendlyError(e))}
 }
 
 async function saveWallpaper(){
  let v=$("wallpaper").value;
  say("settingsMsg","Saving…");
-
  try{
   let r=await sb.from("love_settings").upsert({
-   couple_id:coupleId,
-   wallpaper:v,
-   wallpaper_path:null,
+   couple_id:coupleId,wallpaper:v,wallpaper_path:null,
    updated_at:new Date().toISOString()
   },{onConflict:"couple_id"});
-
   if(r.error)throw r.error;
-
   currentWallpaperPath=null;
   clearPhotoStyles();
   applyWallpaper(v);
   say("settingsMsg","Shared atmosphere updated. ❤️");
-
- }catch(e){
-  say("settingsMsg",friendlyError(e));
- }
+ }catch(e){say("settingsMsg",friendlyError(e))}
 }
 
 function subscribeToSettings(){
  if(settingsSubscription)sb.removeChannel(settingsSubscription);
-
  settingsSubscription=sb.channel("love-settings-"+coupleId)
   .on("postgres_changes",{
    event:"*",schema:"public",table:"love_settings",
@@ -1382,44 +1134,26 @@ function subscribeToSettings(){
   },async p=>{
    let row=p.new;
    if(!row)return;
-
    let stored=row.wallpaper_path||"";
    let mode=stored.startsWith("app::")?"app":"chat";
    let path=stored.startsWith("app::")?stored.slice(5):
     stored.startsWith("chat::")?stored.slice(6):"";
-
    currentWallpaperPath=path||null;
    $("wallpaper").value=row.wallpaper||"galaxy";
    $("wallpaperMode").value=mode;
-
    if(path)await showSavedPhoto(path,mode);
-   else{
-    clearPhotoStyles();
-    applyWallpaper($("wallpaper").value);
-   }
+   else{clearPhotoStyles();applyWallpaper($("wallpaper").value)}
   }).subscribe();
 }
 
 /* LOGOUT */
 async function logout(){
- try{await sb.auth.signOut()}
- catch(e){console.warn(e)}
-
- currentUser=null;
- coupleId=null;
- inviteCode=null;
- partnerUserId=null;
-
- for(let ch of [
-  messageSubscription,settingsSubscription,boardSubscription,
-  reelSubscription,mediaSubscription
- ]){
+ try{await sb.auth.signOut()}catch(e){console.warn(e)}
+ currentUser=null;coupleId=null;inviteCode=null;partnerUserId=null;
+ for(let ch of [messageSubscription,settingsSubscription,boardSubscription,reelSubscription,mediaSubscription]){
   if(ch)await sb.removeChannel(ch);
  }
-
- messageSubscription=settingsSubscription=boardSubscription=
- reelSubscription=mediaSubscription=null;
-
+ messageSubscription=settingsSubscription=boardSubscription=reelSubscription=mediaSubscription=null;
  clearPhotoStyles();
  setView("auth");
 }
@@ -1436,139 +1170,238 @@ async function enablePushNotifications(){
  let btn=$("enablePushBtn");
  btn.disabled=true;
  say("pushMsg","Setting up notifications…");
-
  try{
   if(!("serviceWorker"in navigator)||!("PushManager"in window)||!("Notification"in window)){
    throw Error("This browser does not support app notifications. Install Love Space and try Chrome or Samsung Internet.");
   }
-
-  if(Notification.permission==="denied"){
-   throw Error("Notifications are blocked in your phone settings.");
-  }
-
-  let perm=Notification.permission==="granted"
-   ?"granted":await Notification.requestPermission();
-
+  if(Notification.permission==="denied")throw Error("Notifications are blocked in your phone settings.");
+  let perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();
   if(perm!=="granted")throw Error("Notification permission was not allowed.");
-
   let reg=await navigator.serviceWorker.ready;
   let sub=await reg.pushManager.getSubscription();
-
   if(!sub){
    sub=await reg.pushManager.subscribe({
     userVisibleOnly:true,
     applicationServerKey:urlBase64ToUint8Array(PUSH_PUBLIC_KEY)
    });
   }
-
   let saved=await sb.from("love_push_subscriptions").upsert({
-   user_id:currentUser.id,
-   couple_id:coupleId,
-   subscription:sub.toJSON(),
-   updated_at:new Date().toISOString()
+   user_id:currentUser.id,couple_id:coupleId,
+   subscription:sub.toJSON(),updated_at:new Date().toISOString()
   },{onConflict:"user_id,couple_id"});
-
   if(saved.error)throw saved.error;
-
   say("pushMsg","Notifications are enabled on this phone. ❤️");
   btn.textContent="Notifications enabled ✓";
-
- }catch(e){
-  say("pushMsg",friendlyError(e));
- }finally{
-  btn.disabled=false;
- }
+ }catch(e){say("pushMsg",friendlyError(e))}
+ finally{btn.disabled=false}
 }
 
-/* PUSH FUNCTION CREATES THE NOTIFICATION RECORD */
 async function notifyPartner(messageText){
  if(!partnerUserId||!coupleId||!navigator.onLine)return;
-
  try{
   let r=await sb.functions.invoke("love-push-final",{
    body:{
-    couple_id:coupleId,
-    recipient_user_id:partnerUserId,
-    body:String(messageText).trim().slice(0,500),
-    title:"Love Space ❤️"
+    couple_id:coupleId,recipient_user_id:partnerUserId,
+    body:String(messageText).trim().slice(0,500),title:"Love Space ❤️"
    }
   });
-
   if(r.error)throw r.error;
   if(r.data?.error)console.warn("Push notification:",r.data.error);
-
- }catch(e){
-  console.warn("Could not send push notification:",e);
- }
+ }catch(e){console.warn("Could not send push notification:",e)}
 }
 
 /* SHARED WHITEBOARD */
 const BOARD_THEMES={
- pink:{background:"#fff0f5",line:"#f7c4d6"},
- lavender:{background:"#f2edff",line:"#d7c8ff"},
- blue:{background:"#eaf6ff",line:"#c3e3ff"},
- cream:{background:"#fff7e8",line:"#f0dfbd"},
- galaxy:{background:"#171326",line:"#59446f"},
- rose:{background:"#ffe9ed",line:"#f2b5c2"},
+ pink:{background:"#fff0f6",line:"#f7bfd2"},
+ lavender:{background:"#f1eaff",line:"#cbb7f3"},
+ blue:{background:"#e8f6ff",line:"#b8e2fa"},
+ cream:{background:"#fff5df",line:"#e8d5aa"},
+ galaxy:{background:"#100e20",line:"#4d3b70"},
+ rose:{background:"#3a101f",line:"#a63b58"},
  white:{background:"#ffffff",line:"#eeeeee"}
 };
 
-function boardBackground(ctx,theme){
+function seeded(n){
+ let x=Math.sin(n*127.1+311.7)*43758.5453;
+ return x-Math.floor(x);
+}
+
+function drawHeart(ctx,x,y,size,color,alpha=1){
+ ctx.save();
+ ctx.globalAlpha=alpha;
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.moveTo(x,y+size*.35);
+ ctx.bezierCurveTo(x-size*.9,y-size*.25,x-size*.55,y-size*.9,x,y-size*.38);
+ ctx.bezierCurveTo(x+size*.55,y-size*.9,x+size*.9,y-size*.25,x,y+size*.35);
+ ctx.fill();
+ ctx.restore();
+}
+
+function drawStar(ctx,x,y,r,color,alpha=1){
+ ctx.save();
+ ctx.globalAlpha=alpha;
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ for(let i=0;i<10;i++){
+  let a=-Math.PI/2+i*Math.PI/5;
+  let rr=i%2?r*.42:r;
+  let px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
+  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+ }
+ ctx.closePath();ctx.fill();ctx.restore();
+}
+
+function boardBackground(ctx,theme,width=1200,height=1600){
  let t=BOARD_THEMES[theme]||BOARD_THEMES.pink;
+ ctx.save();
+ ctx.globalAlpha=1;
  ctx.fillStyle=t.background;
- ctx.fillRect(0,0,1200,1600);
+ ctx.fillRect(0,0,width,height);
+
+ if(theme==="pink"){
+  let g=ctx.createLinearGradient(0,0,width,height);
+  g.addColorStop(0,"#fff8fb");
+  g.addColorStop(.5,"#ffe4ee");
+  g.addColorStop(1,"#fff0f6");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<42;i++){
+   let x=seeded(i+2)*width,y=seeded(i+90)*height;
+   drawHeart(ctx,x,y,10+seeded(i+140)*16,"#e98aaa",.13+seeded(i+200)*.18);
+  }
+  let glow=ctx.createRadialGradient(width*.5,height*.45,10,width*.5,height*.45,width*.7);
+  glow.addColorStop(0,"#ffffff55");glow.addColorStop(1,"#ffffff00");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+ }
+
+ if(theme==="lavender"){
+  let g=ctx.createLinearGradient(0,0,width,height);
+  g.addColorStop(0,"#fbf8ff");g.addColorStop(.5,"#e9ddff");g.addColorStop(1,"#f5efff");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<65;i++){
+   let x=seeded(i+300)*width,y=seeded(i+400)*height;
+   drawStar(ctx,x,y,3+seeded(i+500)*9,i%3?"#9875d8":"#ffffff",.25+seeded(i+600)*.4);
+  }
+  for(let i=0;i<8;i++){
+   let x=seeded(i+700)*width,y=seeded(i+800)*height;
+   ctx.fillStyle="#ffffff25";
+   ctx.beginPath();ctx.arc(x,y,35+seeded(i+900)*35,0,Math.PI*2);ctx.fill();
+  }
+ }
+
+ if(theme==="blue"){
+  let g=ctx.createLinearGradient(0,0,0,height);
+  g.addColorStop(0,"#bde8ff");g.addColorStop(.55,"#e5f7ff");g.addColorStop(1,"#f5fcff");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<13;i++){
+   let x=seeded(i+1000)*width,y=seeded(i+1100)*height;
+   let s=35+seeded(i+1200)*45;
+   ctx.fillStyle="#ffffff80";
+   ctx.beginPath();
+   ctx.arc(x,y,s,0,Math.PI*2);
+   ctx.arc(x+s*.75,y-s*.15,s*.78,0,Math.PI*2);
+   ctx.arc(x+s*1.45,y,s*.9,0,Math.PI*2);
+   ctx.fill();
+  }
+  ctx.fillStyle="#ffffff25";
+  for(let i=0;i<5;i++){
+   ctx.beginPath();
+   ctx.ellipse(seeded(i+1300)*width,seeded(i+1400)*height,100,22,0,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+
+ if(theme==="cream"){
+  let g=ctx.createLinearGradient(0,0,width,height);
+  g.addColorStop(0,"#fffaf0");g.addColorStop(.5,"#f8edda");g.addColorStop(1,"#fff5e4");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle="#b99a6b22";ctx.lineWidth=2;
+  for(let y=70;y<height;y+=55){
+   ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(width-45,y);ctx.stroke();
+  }
+  for(let i=0;i<120;i++){
+   let x=seeded(i+1500)*width,y=seeded(i+1600)*height;
+   ctx.fillStyle=i%2?"#9c784020":"#ffffff55";
+   ctx.fillRect(x,y,2,2);
+  }
+  ctx.strokeStyle="#d4b98b99";ctx.lineWidth=5;
+  ctx.strokeRect(28,28,width-56,height-56);
+ }
 
  if(theme==="galaxy"){
-  for(let i=0;i<100;i++){
-   let x=(i*173)%1200,y=(i*293)%1600;
-   ctx.fillStyle=i%4===0?"#ffb9d0":"#ffffff";
-   ctx.globalAlpha=.25+(i%5)*.12;
-   ctx.beginPath();
-   ctx.arc(x,y,(i%3)+1,0,Math.PI*2);
-   ctx.fill();
+  let g=ctx.createRadialGradient(width*.48,height*.4,20,width*.48,height*.4,width*.8);
+  g.addColorStop(0,"#3c245d");g.addColorStop(.42,"#1b1836");g.addColorStop(1,"#090b19");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  let nebula=ctx.createRadialGradient(width*.2,height*.65,10,width*.2,height*.65,width*.65);
+  nebula.addColorStop(0,"#a12e7560");nebula.addColorStop(1,"#a12e7500");
+  ctx.fillStyle=nebula;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<180;i++){
+   let x=seeded(i+1700)*width,y=seeded(i+1800)*height;
+   let r=.8+seeded(i+1900)*3.2;
+   ctx.fillStyle=i%5===0?"#ffb8db":"#ffffff";
+   ctx.globalAlpha=.3+seeded(i+2000)*.7;
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+   if(i%17===0)drawStar(ctx,x,y,7,"#ffd8ef",.6);
   }
   ctx.globalAlpha=1;
  }
 
  if(theme==="rose"){
-  let g=ctx.createRadialGradient(600,500,30,600,500,1100);
-  g.addColorStop(0,"#fff4f5");
-  g.addColorStop(1,"#ffdce5");
-  ctx.fillStyle=g;
-  ctx.fillRect(0,0,1200,1600);
+  let g=ctx.createLinearGradient(0,0,width,height);
+  g.addColorStop(0,"#210b17");g.addColorStop(.5,"#641c36");g.addColorStop(1,"#210914");
+  ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  let glow=ctx.createRadialGradient(width*.5,height*.42,10,width*.5,height*.42,width*.7);
+  glow.addColorStop(0,"#f06b9160");glow.addColorStop(1,"#f06b9100");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<24;i++){
+   let x=seeded(i+2100)*width,y=seeded(i+2200)*height;
+   let s=12+seeded(i+2300)*22;
+   drawHeart(ctx,x,y,s,i%2?"#ff8eaa":"#d64a70",.16+seeded(i+2400)*.2);
+  }
+  ctx.strokeStyle="#ffb0c333";ctx.lineWidth=3;
+  for(let i=0;i<8;i++){
+   let x=seeded(i+2500)*width,y=seeded(i+2600)*height;
+   ctx.beginPath();ctx.arc(x,y,25+seeded(i+2700)*45,0,Math.PI*2);ctx.stroke();
+  }
  }
+
+ if(theme==="white"){
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle="#eeeeee";ctx.lineWidth=2;
+  for(let y=70;y<height;y+=70){
+   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();
+  }
+ }
+
+ ctx.restore();
 }
 
 function boardDrawOne(item){
  let c=$("whiteboard"),ctx=c.getContext("2d"),d=item.stroke_data||{};
-
  if(d.type==="clear"){
   boardBackground(ctx,boardTheme);
   return;
  }
-
  if(d.type==="theme"){
   boardTheme=d.theme||"pink";
   $("boardTheme").value=boardTheme;
   boardBackground(ctx,boardTheme);
   return;
  }
-
  if(d.type==="text"||d.type==="sticker"){
   ctx.save();
   ctx.fillStyle=d.color||"#e52d58";
   let size=d.size||42;
   ctx.font=`${d.type==="sticker"?"normal":"600"} ${size}px system-ui`;
   ctx.textBaseline="middle";
-  ctx.fillText(d.text||"",d.x*1200,d.y*1600);
+  /* x and y are already stored in canvas pixels */
+  ctx.fillText(d.text||"",d.x,d.y);
   ctx.restore();
   return;
  }
-
  if(d.type==="path"){
   let pts=d.points||[];
   if(!pts.length)return;
-
   ctx.save();
   ctx.strokeStyle=d.color||"#e52d58";
   ctx.lineWidth=d.width||5;
@@ -1576,15 +1409,8 @@ function boardDrawOne(item){
   ctx.lineJoin="round";
   ctx.beginPath();
   ctx.moveTo(pts[0].x*1200,pts[0].y*1600);
-
-  for(let i=1;i<pts.length;i++){
-   ctx.lineTo(pts[i].x*1200,pts[i].y*1600);
-  }
-
-  if(pts.length===1){
-   ctx.lineTo(pts[0].x*1200+.5,pts[0].y*1600+.5);
-  }
-
+  for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x*1200,pts[i].y*1600);
+  if(pts.length===1)ctx.lineTo(pts[0].x*1200+.5,pts[0].y*1600+.5);
   ctx.stroke();
   ctx.restore();
  }
@@ -1592,14 +1418,10 @@ function boardDrawOne(item){
 
 function redrawBoard(){
  let c=$("whiteboard"),ctx=c.getContext("2d");
-
  boardTheme="pink";
  $("boardTheme").value="pink";
  boardBackground(ctx,boardTheme);
-
- for(let item of boardStrokes){
-  boardDrawOne(item);
- }
+ for(let item of boardStrokes)boardDrawOne(item);
 }
 
 async function loadBoard(){
@@ -1607,19 +1429,13 @@ async function loadBoard(){
   .select("id,user_id,stroke_data,created_at")
   .eq("couple_id",coupleId)
   .order("created_at",{ascending:true}).limit(1000);
-
- if(r.error){
-  say("boardMsg",friendlyError(r.error));
-  return;
- }
-
+ if(r.error){say("boardMsg",friendlyError(r.error));return}
  boardStrokes=r.data||[];
  redrawBoard();
 }
 
 function subscribeToBoard(){
  if(boardSubscription)sb.removeChannel(boardSubscription);
-
  boardSubscription=sb.channel("love-board-"+coupleId)
   .on("postgres_changes",{
    event:"INSERT",schema:"public",table:"love_canvas_strokes",
@@ -1629,33 +1445,54 @@ function subscribeToBoard(){
     boardStrokes.push(p.new);
     redrawBoard();
    }
-  }).subscribe();
+  })
+  .on("broadcast",{event:"board-draw"},payload=>{
+   let d=payload.payload||{};
+   if(d.user_id===currentUser?.id)return;
+   if(d.action==="segment"){
+    let c=$("whiteboard"),ctx=c.getContext("2d");
+    ctx.save();
+    ctx.strokeStyle=d.color||"#e52d58";
+    ctx.lineWidth=d.width||5;
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    ctx.beginPath();
+    ctx.moveTo(d.from.x*1200,d.from.y*1600);
+    ctx.lineTo(d.to.x*1200,d.to.y*1600);
+    ctx.stroke();
+    ctx.restore();
+   }
+  })
+  .subscribe();
+}
+
+function broadcastBoardSegment(from,to,color,width){
+ if(!boardSubscription||!coupleId)return;
+ boardSubscription.send({
+  type:"broadcast",
+  event:"board-draw",
+  payload:{
+   action:"segment",user_id:currentUser.id,
+   from,to,color,width
+  }
+ }).catch(e=>console.warn("Live board broadcast:",e));
 }
 
 async function saveBoardStroke(stroke){
  let r=await sb.from("love_canvas_strokes").insert({
-  couple_id:coupleId,
-  user_id:currentUser.id,
-  stroke_data:stroke
+  couple_id:coupleId,user_id:currentUser.id,stroke_data:stroke
  }).select("id,user_id,stroke_data,created_at").single();
-
- if(r.error){
-  say("boardMsg",friendlyError(r.error));
-  return;
- }
-
+ if(r.error){say("boardMsg",friendlyError(r.error));return}
  if(!boardStrokes.some(x=>x.id===r.data.id)){
   boardStrokes.push(r.data);
   redrawBoard();
  }
-
  say("boardMsg","");
 }
 
 function boardPoint(e){
  let c=$("whiteboard");
  let r=c.getBoundingClientRect();
-
  return{
   x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
   y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))
@@ -1664,21 +1501,12 @@ function boardPoint(e){
 
 function boardTextAt(point){
  let text=$("boardText").value.trim();
-
- if(!text){
-  say("boardMsg","Type your note first.");
-  return;
- }
-
+ if(!text){say("boardMsg","Type your note first.");return}
  saveBoardStroke({
-  type:"text",
-  text,
-  x:point.x*1200,
-  y:point.y*1600,
-  color:$("boardColor").value,
-  size:42
+  type:"text",text,
+  x:point.x*1200,y:point.y*1600,
+  color:$("boardColor").value,size:42
  });
-
  $("boardText").value="";
  boardMode="draw";
  say("boardMsg","Your note is being added ❤️");
@@ -1686,60 +1514,39 @@ function boardTextAt(point){
 
 function boardStickerAt(point,sticker){
  saveBoardStroke({
-  type:"sticker",
-  text:sticker,
-  x:point.x*1200,
-  y:point.y*1600,
-  color:$("boardColor").value,
-  size:70
+  type:"sticker",text:sticker,
+  x:point.x*1200,y:point.y*1600,
+  color:$("boardColor").value,size:70
  });
 }
 
 function setupBoard(){
  let c=$("whiteboard");
-
  boardBackground(c.getContext("2d"),boardTheme);
 
  c.addEventListener("pointerdown",e=>{
   let point=boardPoint(e);
-
-  if(boardMode==="text"){
-   boardTextAt(point);
-   return;
-  }
-
-  if(boardMode==="heart"){
-   boardStickerAt(point,"❤️");
-   boardMode="draw";
-   return;
-  }
-
-  if(boardMode==="star"){
-   boardStickerAt(point,"⭐");
-   boardMode="draw";
-   return;
-  }
+  if(boardMode==="text"){boardTextAt(point);return}
+  if(boardMode==="heart"){boardStickerAt(point,"❤️");boardMode="draw";return}
+  if(boardMode==="star"){boardStickerAt(point,"⭐");boardMode="draw";return}
 
   let color=$("boardColor").value;
   if(boardMode==="eraser")color=BOARD_THEMES[boardTheme].background;
 
   boardActive={
-   type:"path",
-   color,
+   type:"path",color,
    width:Number($("boardSize").value)*(1200/c.clientWidth),
    points:[point]
   };
-
   c.setPointerCapture(e.pointerId);
+  broadcastBoardSegment(point,point,color,boardActive.width);
  });
 
  c.addEventListener("pointermove",e=>{
   if(!boardActive)return;
-
   let point=boardPoint(e);
   let previous=boardActive.points[boardActive.points.length-1];
   boardActive.points.push(point);
-
   let ctx=c.getContext("2d");
   ctx.save();
   ctx.strokeStyle=boardActive.color;
@@ -1751,6 +1558,7 @@ function setupBoard(){
   ctx.lineTo(point.x*1200,point.y*1600);
   ctx.stroke();
   ctx.restore();
+  broadcastBoardSegment(previous,point,boardActive.color,boardActive.width);
  });
 
  let finish=()=>{
@@ -1759,7 +1567,6 @@ function setupBoard(){
   boardActive=null;
   saveBoardStroke(stroke);
  };
-
  c.addEventListener("pointerup",finish);
  c.addEventListener("pointercancel",finish);
  c.addEventListener("lostpointercapture",finish);
@@ -1768,22 +1575,18 @@ function setupBoard(){
   boardMode="draw";
   say("boardMsg","Draw with your finger ✍️");
  };
-
  $("boardTextMode").onclick=()=>{
   boardMode="text";
   say("boardMsg","Type your note, then tap the canvas where it should appear.");
  };
-
  $("boardHeart").onclick=()=>{
   boardMode="heart";
   say("boardMsg","Tap anywhere on the canvas to place a heart ❤️");
  };
-
  $("boardStar").onclick=()=>{
   boardMode="star";
   say("boardMsg","Tap anywhere on the canvas to place a star ⭐");
  };
-
  $("boardEraser").onclick=()=>{
   boardMode="eraser";
   say("boardMsg","Eraser selected. Draw over what you want to erase.");
@@ -1813,19 +1616,39 @@ function setupBoard(){
  $("boardExitBottom").onclick=()=>switchTab("homePanel");
 }
 
+/* HIGH-RESOLUTION 9:16 PHONE WALLPAPER */
 function saveBoardArtwork(){
- let c=$("whiteboard");
-
  try{
-  let link=document.createElement("a");
-  link.download="Love-Space-Our-Artwork.png";
-  link.href=c.toDataURL("image/png");
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  say("boardMsg","Artwork saved. You can now set it as your phone wallpaper ❤️");
+  let original=$("whiteboard");
+  let exportCanvas=document.createElement("canvas");
+  exportCanvas.width=1440;
+  exportCanvas.height=2560;
+  let ctx=exportCanvas.getContext("2d");
+
+  /* Full portrait background */
+  boardBackground(ctx,boardTheme,1440,2560);
+
+  /* Keep the original canvas proportions, centered on the phone wallpaper */
+  ctx.drawImage(original,0,320,1440,1920);
+
+  exportCanvas.toBlob(blob=>{
+   if(!blob){
+    say("boardMsg","Could not create the wallpaper. Please try again.");
+    return;
+   }
+   let url=URL.createObjectURL(blob);
+   let link=document.createElement("a");
+   link.download="Love-Space-Phone-Wallpaper.png";
+   link.href=url;
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),5000);
+   say("boardMsg","Your Love Space wallpaper is saved! Open it in Gallery and set it as your home or lock screen. ❤️");
+  },"image/png");
  }catch(e){
-  say("boardMsg","Could not save the artwork on this browser.");
+  console.error(e);
+  say("boardMsg","Could not save the wallpaper on this browser.");
  }
 }
 
@@ -1836,9 +1659,7 @@ function reelEmbed(url){
   if(!/(^|\.)instagram\.com$/i.test(u.hostname))return null;
   let m=u.pathname.match(/\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
   return m?`https://www.instagram.com/${m[1]}/${m[2]}/embed/`:null;
- }catch(_){
-  return null;
- }
+ }catch(_){return null}
 }
 
 async function loadReels(){
@@ -1846,50 +1667,33 @@ async function loadReels(){
   .select("id,user_id,reel_url,caption,created_at")
   .eq("couple_id",coupleId)
   .order("created_at",{ascending:false}).limit(100);
-
- if(r.error){
-  say("reelMsg",friendlyError(r.error));
-  return;
- }
-
+ if(r.error){say("reelMsg",friendlyError(r.error));return}
  let box=$("reelsList");
  box.replaceChildren();
-
  for(let item of r.data||[]){
   let card=document.createElement("article");
   card.className="reel-card";
-
   let cap=document.createElement("p");
   cap.textContent=item.caption||"A reel for us ❤️";
   card.append(cap);
-
   let embed=reelEmbed(item.reel_url);
-
   if(embed){
    let frame=document.createElement("iframe");
-   frame.src=embed;
-   frame.loading="lazy";
+   frame.src=embed;frame.loading="lazy";
    frame.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
    frame.allowFullscreen=true;
    card.append(frame);
   }
-
   let link=document.createElement("a");
-  link.href=item.reel_url;
-  link.target="_blank";
-  link.rel="noopener";
+  link.href=item.reel_url;link.target="_blank";link.rel="noopener";
   link.textContent="Open Reel on Instagram";
   card.append(link);
-
   let share=document.createElement("button");
   share.className="secondary";
   share.style.width="100%";
   share.style.marginTop="9px";
   share.textContent="Share to our chat";
-  share.onclick=()=>sendChatText(
-   "🎬 "+(item.caption?item.caption+" — ":"")+item.reel_url
-  );
-
+  share.onclick=()=>sendChatText("🎬 "+(item.caption?item.caption+" — ":"")+item.reel_url);
   card.append(share);
   box.append(card);
  }
@@ -1898,36 +1702,24 @@ async function loadReels(){
 async function addReel(){
  let url=$("reelUrl").value.trim();
  let caption=$("reelCaption").value.trim();
-
- if(!reelEmbed(url)){
-  return say("reelMsg","Paste a valid Instagram Reel, post or video link.");
- }
-
+ if(!reelEmbed(url))return say("reelMsg","Paste a valid Instagram Reel, post or video link.");
  $("addReel").disabled=true;
  say("reelMsg","Saving Reel…");
-
  try{
   let r=await sb.from("love_reels").insert({
    couple_id:coupleId,user_id:currentUser.id,reel_url:url,caption
   }).select().single();
-
   if(r.error)throw r.error;
-
   $("reelUrl").value="";
   $("reelCaption").value="";
   await loadReels();
   say("reelMsg","Reel added to your shared space ❤️");
-
- }catch(e){
-  say("reelMsg",friendlyError(e));
- }finally{
-  $("addReel").disabled=false;
- }
+ }catch(e){say("reelMsg",friendlyError(e))}
+ finally{$("addReel").disabled=false}
 }
 
 function subscribeToReels(){
  if(reelSubscription)sb.removeChannel(reelSubscription);
-
  reelSubscription=sb.channel("love-reels-"+coupleId)
   .on("postgres_changes",{
    event:"*",schema:"public",table:"love_reels",
@@ -1937,19 +1729,11 @@ function subscribeToReels(){
 
 /* SEND REEL TO CHAT */
 async function sendChatText(text){
- let content=JSON.stringify({
-  nickname:currentNickname||"Partner",text
- });
-
+ let content=JSON.stringify({nickname:currentNickname||"Partner",text});
  let r=await sb.from("love_messages").insert({
   couple_id:coupleId,user_id:currentUser.id,content
  }).select().single();
-
- if(r.error){
-  say("reelMsg",friendlyError(r.error));
-  return;
- }
-
+ if(r.error){say("reelMsg",friendlyError(r.error));return}
  messagesById.set(r.data.id,r.data);
  await renderMessages();
  scrollChatToLatest();
@@ -1963,59 +1747,46 @@ function switchTab(id){
   "homePanel","chatPanel","mediaPanel","musicPanel",
   "boardPanel","reelsPanel","settingsPanel"
  ].forEach(x=>show(x,x===id));
-
  document.querySelectorAll("[data-tab]").forEach(b=>{
   b.classList.toggle("secondary",b.dataset.tab!==id);
  });
-
  $("boardPanel").classList.toggle("board-fullscreen",id==="boardPanel");
-
- if(id==="chatPanel"){
-  scrollChatToLatest();
- }
+ if(id==="chatPanel")scrollChatToLatest();
 }
 
 /* INSTALL APP */
 function setupInstall(){
  const btn=$("installAppBtn"),help=$("installHelp");
-
  if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
   btn.textContent="Love Space is installed ✓";
   btn.disabled=true;
   help.textContent="You're already using the installed app.";
   return;
  }
-
  window.addEventListener("beforeinstallprompt",event=>{
   event.preventDefault();
   installPromptEvent=event;
   btn.hidden=false;
   help.textContent="Ready to install on this phone.";
  });
-
  window.addEventListener("appinstalled",()=>{
   installPromptEvent=null;
   btn.textContent="Love Space is installed ✓";
   btn.disabled=true;
   help.textContent="You're ready. Welcome home.";
  });
-
  btn.onclick=async()=>{
   if(installPromptEvent){
    installPromptEvent.prompt();
    let choice=await installPromptEvent.userChoice;
    installPromptEvent=null;
-
    if(choice?.outcome==="accepted"){
     btn.textContent="Love Space is installed ✓";
     btn.disabled=true;
     help.textContent="You're ready. Welcome home.";
-   }else{
-    help.textContent="Installation was cancelled. You can try again from your browser menu.";
-   }
+   }else help.textContent="Installation was cancelled. You can try again from your browser menu.";
    return;
   }
-
   help.textContent="To install: open your browser menu (⋮ or ☰), then choose Install app or Add to Home screen. If that option is missing, open this page in Chrome or Samsung Internet and try again.";
  };
 }
@@ -2067,11 +1838,8 @@ async function init(){
  $("wallpaper").onchange=e=>{
   if(!currentWallpaperPath)applyWallpaper(e.target.value);
  };
-
  $("wallpaperMode").onchange=()=>{
-  if(currentWallpaperPath){
-   showSavedPhoto(currentWallpaperPath,$("wallpaperMode").value);
-  }
+  if(currentWallpaperPath)showSavedPhoto(currentWallpaperPath,$("wallpaperMode").value);
  };
 
  $("refreshBtn").onclick=loadMessages;
@@ -2081,9 +1849,7 @@ async function init(){
    await navigator.clipboard.writeText(inviteCode||"");
    $("copyCode").textContent="Copied!";
    setTimeout(()=>$("copyCode").textContent="Copy code",1500);
-  }catch(_){
-   say("settingsMsg","Select and copy the invitation code.");
-  }
+  }catch(_){say("settingsMsg","Select and copy the invitation code.")}
  };
 
  $("logoutBtn").onclick=logout;
@@ -2092,7 +1858,6 @@ async function init(){
  document.querySelectorAll("[data-tab]").forEach(b=>{
   b.onclick=()=>switchTab(b.dataset.tab);
  });
-
  document.querySelectorAll("[data-go]").forEach(b=>{
   b.onclick=()=>switchTab(b.dataset.go);
  });
@@ -2101,41 +1866,29 @@ async function init(){
  window.addEventListener("offline",updateNetwork);
 
  let r=await sb.auth.getSession();
-
  if(r.error){
   setView("auth");
   say("authMsg",friendlyError(r.error));
   return;
  }
-
  if(r.data.session){
   currentUser=r.data.session.user;
-
-  try{
-   await continueAfterLogin();
-  }catch(e){
-   setView("auth");
-   say("authMsg",friendlyError(e));
-  }
- }else{
-  setView("auth");
- }
+  try{await continueAfterLogin()}
+  catch(e){setView("auth");say("authMsg",friendlyError(e))}
+ }else setView("auth");
 
  sb.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"){
-   currentUser=null;
-   coupleId=null;
-   setView("auth");
+   currentUser=null;coupleId=null;setView("auth");
   }else if(session&&!currentUser){
    currentUser=session.user;
    setTimeout(()=>continueAfterLogin(),0);
   }
  });
-
  updateNetwork();
 }
 
 init();
 </script>
 </body>
- </html>
+</html>
